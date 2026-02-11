@@ -10,9 +10,6 @@ final readonly class ContactListItem
         public int $id,
         public ?string $givenName,
         public ?string $familyName,
-        public ?string $email,
-        public ?string $phone,
-        public ?string $position,
     ) {}
 
     /**
@@ -24,9 +21,6 @@ final readonly class ContactListItem
             id: $data['ID'],
             givenName: $data['GivenName'] ?? null,
             familyName: $data['FamilyName'] ?? null,
-            email: $data['Email'] ?? null,
-            phone: $data['Phone'] ?? null,
-            position: $data['Position'] ?? null,
         );
     }
 }
