@@ -8,16 +8,18 @@ final readonly class QuoteCustomer
 {
     public function __construct(
         public int $id,
-        public string $companyName,
-        public string $type,
+        public ?string $companyName,
+        public ?string $givenName,
+        public ?string $familyName,
     ) {}
 
     public static function fromArray(array $data): self
     {
         return new self(
-            id: $data['ID'],
-            companyName: $data['CompanyName'] ?? '',
-            type: $data['Type'] ?? '',
+            id: (int) ($data['ID'] ?? 0),
+            companyName: $data['CompanyName'] ?? null,
+            givenName: $data['GivenName'] ?? null,
+            familyName: $data['FamilyName'] ?? null,
         );
     }
 }
