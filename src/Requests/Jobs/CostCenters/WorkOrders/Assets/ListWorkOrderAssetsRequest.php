@@ -8,7 +8,7 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
 use Saloon\PaginationPlugin\Contracts\Paginatable;
-use Simpro\PhpSdk\Simpro\Data\Jobs\CostCenters\Assets\Asset;
+use Simpro\PhpSdk\Simpro\Data\Jobs\CostCenters\WorkOrders\WorkOrderAsset;
 
 final class ListWorkOrderAssetsRequest extends Request implements Paginatable
 {
@@ -16,10 +16,10 @@ final class ListWorkOrderAssetsRequest extends Request implements Paginatable
 
     public function __construct(
         private readonly int $companyId,
-        private readonly int|string $jobId,
-        private readonly int|string $sectionId,
-        private readonly int|string $costCenterId,
-        private readonly int|string $workOrderId,
+        private readonly int $jobId,
+        private readonly int $sectionId,
+        private readonly int $costCenterId,
+        private readonly int $workOrderId,
     ) {}
 
     public function resolveEndpoint(): string
@@ -28,15 +28,13 @@ final class ListWorkOrderAssetsRequest extends Request implements Paginatable
     }
 
     /**
-     * @return array<Asset>
+     * @return array<WorkOrderAsset>
      */
     public function createDtoFromResponse(Response $response): array
     {
-        $data = $response->json();
-
         return array_map(
-            fn (array $item) => Asset::fromArray($item),
-            $data
+            fn (array $item) => WorkOrderAsset::fromArray($item),
+            $response->json()
         );
     }
 }
