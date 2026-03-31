@@ -8,7 +8,7 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
 use Saloon\PaginationPlugin\Contracts\Paginatable;
-use Simpro\PhpSdk\Simpro\Data\Jobs\CostCenters\ContractorJobs\ContractorJob;
+use Simpro\PhpSdk\Simpro\Data\Jobs\CostCenters\ContractorJobs\ContractorJobListItem;
 
 final class ListContractorJobsRequest extends Request implements Paginatable
 {
@@ -27,14 +27,14 @@ final class ListContractorJobsRequest extends Request implements Paginatable
     }
 
     /**
-     * @return array<ContractorJob>
+     * @return array<ContractorJobListItem>
      */
     public function createDtoFromResponse(Response $response): array
     {
         $data = $response->json();
 
         return array_map(
-            fn (array $item) => ContractorJob::fromArray($item),
+            fn (array $item) => ContractorJobListItem::fromArray($item),
             $data
         );
     }
