@@ -447,15 +447,22 @@ Many Simpro API list endpoints support returning the full detailed DTO instead o
 
 ---
 
-### 11. Reports Resource
+### 11. Reports Resource ✅ VERIFIED
 **Files:** `src/Resources/ReportResource.php`, `src/Data/Reports/`
 
 | Check | Status | Notes |
 |-------|--------|-------|
-| Job Cost to Complete Financial | [ ] | |
-| Job Cost to Complete Operations | [ ] | |
-| Response DTOs | [ ] | |
-| Tests | [ ] | |
+| Job Cost to Complete Financial | [x] | GET /api/v1.0/companies/{companyID}/reports/jobs/costToComplete/financial/ |
+| Job Cost to Complete Operations | [x] | GET /api/v1.0/companies/{companyID}/reports/jobs/costToComplete/operations/ |
+| Query parameters | [x] | All 17 swagger filters supported via $filters array (csv for array types) |
+| Response DTOs | [x] | All 12 fields per endpoint match swagger; BudgetBreakdown matches {Materials, Resources, ResourceHours} |
+| Tests | [x] | Fixtures match swagger schema exactly |
+| Documentation | [x] | docs/reports-resource.md rewritten — previously documented a nonexistent fluent API |
+
+**Notes:**
+- Swagger marks all response fields as required; DTOs keep defensive nullable types for Job/Customer/Site (inner ID not marked required in swagger, so empty objects are valid) and budget breakdowns.
+- `RevisedEstimatedBudget` is deprecated by Simpro in favour of `RevizedEstimatedBudget`; both mapped, noted in DTO docblock.
+- No `columns` parameter on report endpoints — listDetailed() not applicable.
 
 ---
 
@@ -1003,7 +1010,7 @@ Verify these shared DTOs are accurate across all usages:
 | Quotes             | [x]      | 25+          | 25+             |
 | Invoices           | [x]      | 15+          | 15+             |
 | Employees          | [ ]      | 0            | 0               |
-| Reports            | [ ]      | 0            | 0               |
+| Reports            | [x]      | 1            | 1               |
 | Contractors        | [ ]      | 0            | 0               |
 | Sites              | [ ]      | 0            | 0               |
 | Tasks              | [ ]      | 0            | 0               |

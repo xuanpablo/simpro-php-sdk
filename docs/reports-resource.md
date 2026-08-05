@@ -1,128 +1,117 @@
 # Reports Resource
 
-The Reports resource provides access to job cost-to-complete reports in your Simpro environment. These reports are useful for tracking financial performance and operational metrics across jobs.
+The Reports resource provides read-only access to job cost-to-complete reports in your Simpro environment. These reports are useful for tracking financial performance and operational metrics across jobs.
 
-## Access Pattern
+## Basic Usage
 
 ```php
-$connector->reports(companyId: 0);
+use Simpro\PhpSdk\Simpro\Connectors\SimproApiKeyConnector;
+
+$connector = new SimproApiKeyConnector(
+    baseUrl: 'https://your-instance.simprocloud.com',
+    apiKey: 'your-api-key'
+);
+
+// Access reports for a company
+$reports = $connector->reports(companyId: 0);
 ```
 
 ## Available Reports
 
 ### Job Cost To Complete - Financial
 
-Returns financial cost-to-complete data for jobs:
+`GET /api/v1.0/companies/{companyID}/reports/jobs/costToComplete/financial/`
+
+Returns financial cost-to-complete data for jobs as an array of `JobCostToCompleteFinancial` DTOs:
 
 ```php
-$report = $connector->reports(companyId: 0)->jobCostToCompleteFinancial();
+$items = $connector->reports(0)->jobCostToCompleteFinancial();
 
-foreach ($report->items() as $item) {
-    echo "Job {$item->jobId}: Budget {$item->budget}, Actual {$item->actual}\n";
+foreach ($items as $item) {
+    echo "Job {$item->job->id}: Total {$item->total}, Cost to complete {$item->costToComplete}\n";
 }
-```
-
-#### Filtering
-
-```php
-use Simpro\PhpSdk\Simpro\Query\Search;
-
-// Filter by job ID
-$report = $connector->reports(companyId: 0)->jobCostToCompleteFinancial()
-    ->where('Job.ID', '=', 123)
-    ->items();
-
-// Filter by date range
-$report = $connector->reports(companyId: 0)->jobCostToCompleteFinancial()
-    ->search(Search::make()->column('Date')->between('2024-01-01', '2024-12-31'))
-    ->items();
 ```
 
 ### Job Cost To Complete - Operations
 
-Returns operational cost-to-complete data for jobs:
+`GET /api/v1.0/companies/{companyID}/reports/jobs/costToComplete/operations/`
+
+Returns operational cost-to-complete data for jobs as an array of `JobCostToCompleteOperations` DTOs:
 
 ```php
-$report = $connector->reports(companyId: 0)->jobCostToCompleteOperations();
+$items = $connector->reports(0)->jobCostToCompleteOperations();
 
-foreach ($report->items() as $item) {
-    echo "Job {$item->jobId}: Hours Budget {$item->hoursBudget}, Hours Actual {$item->hoursActual}\n";
+foreach ($items as $item) {
+    echo "Job {$item->job->id}: Budgeted hours {$item->currentBudget->resourceHours}, "
+        . "Actual hours {$item->actualToDate->resourceHours}\n";
 }
 ```
 
-#### Filtering
+## Filtering
+
+Both reports accept an optional array of filters, passed as query parameters. Array values are sent as comma-separated lists.
 
 ```php
-use Simpro\PhpSdk\Simpro\Query\Search;
+$items = $connector->reports(0)->jobCostToCompleteFinancial([
+    'date' => '2024-01-01',              // Filter by date, past and including
+    'changeOrders' => 'true',            // Include variations
+    'businessGroup' => [1, 2],           // Filter by business groups
+    'customerID' => 42,                  // Filter by customer
+]);
 
-// Filter by cost center
-$report = $connector->reports(companyId: 0)->jobCostToCompleteOperations()
-    ->where('CostCenter.ID', '=', 456)
-    ->items();
+$items = $connector->reports(0)->jobCostToCompleteOperations([
+    'includeCommitted' => 'true',        // Committed costs
+    'includeOverheads' => 'true',        // Overheads in actuals
+    'costCentre' => [1, 2],              // Filter by cost centres
+    'jobID' => 123,                      // Filter by job
+]);
 ```
 
-## Response Structures
+Supported filters (both reports): `search` (`all`/`any`), `date`, `changeOrders`, `includeCommitted`, `includeOverheads`, `businessGroup`, `costCentre`, `customerID`, `siteID`, `customerGroup`, `customerProfile`, `salesPerson`, `projectManager`, `projectStatus`, `projectTags`, `customerTags`, `jobID`.
 
-### JobCostToCompleteFinancialListItem
+## DTOs
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `jobId` | `int` | Job ID |
-| `jobName` | `?string` | Job name |
-| `budget` | `?float` | Budgeted amount |
-| `actual` | `?float` | Actual amount spent |
-| `variance` | `?float` | Difference between budget and actual |
-| `percentComplete` | `?float` | Percentage of work completed |
+### JobCostToCompleteFinancial
 
-### JobCostToCompleteOperationsListItem
+| Field | Type | Description |
+|-------|------|-------------|
+| `job` | `?Reference` | Job reference (ID only) |
+| `customer` | `?Reference` | Customer reference (ID only) |
+| `site` | `?Reference` | Site reference (ID only) |
+| `requestNumber` | `string` | Request number |
+| `total` | `float` | Job total |
+| `claimedToDate` | `float` | Amount claimed to date |
+| `billedPercentage` | `float` | Percentage billed |
+| `costToDate` | `float` | Cost incurred to date |
+| `costToComplete` | `float` | Estimated cost to complete |
+| `percentageComplete` | `float` | Percentage of work completed |
+| `netMarginToDate` | `float` | Net margin to date |
+| `projectedNetMargin` | `float` | Projected net margin |
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `jobId` | `int` | Job ID |
-| `jobName` | `?string` | Job name |
-| `hoursBudget` | `?float` | Budgeted hours |
-| `hoursActual` | `?float` | Actual hours worked |
-| `hoursVariance` | `?float` | Difference between budgeted and actual hours |
+### JobCostToCompleteOperations
 
-## Examples
+| Field | Type | Description |
+|-------|------|-------------|
+| `job` | `?Reference` | Job reference (ID only) |
+| `customer` | `?Reference` | Customer reference (ID only) |
+| `site` | `?Reference` | Site reference (ID only) |
+| `requestNumber` | `string` | Request number |
+| `originalEstimatedBudget` | `?BudgetBreakdown` | Original estimated budget |
+| `revisedEstimatedBudget` | `?BudgetBreakdown` | Revised estimated budget (deprecated by Simpro, use `revizedEstimatedBudget`) |
+| `revizedEstimatedBudget` | `?BudgetBreakdown` | Revised estimated budget |
+| `currentBudget` | `?BudgetBreakdown` | Current budget |
+| `actualToDate` | `?BudgetBreakdown` | Actuals to date |
+| `forecastRemaining` | `?BudgetBreakdown` | Forecast remaining |
+| `variance` | `?BudgetBreakdown` | Variance |
+| `percentage` | `?BudgetBreakdown` | Percentage complete |
 
-### Get Financial Report for All Jobs
+### BudgetBreakdown
 
-```php
-$report = $connector->reports(companyId: 0)->jobCostToCompleteFinancial()->all();
-
-$totalBudget = 0;
-$totalActual = 0;
-
-foreach ($report as $item) {
-    $totalBudget += $item->budget ?? 0;
-    $totalActual += $item->actual ?? 0;
-}
-
-echo "Total Budget: {$totalBudget}\n";
-echo "Total Actual: {$totalActual}\n";
-echo "Total Variance: " . ($totalBudget - $totalActual) . "\n";
-```
-
-### Export Report to CSV
-
-```php
-$report = $connector->reports(companyId: 0)->jobCostToCompleteFinancial()->all();
-
-$csv = "Job ID,Job Name,Budget,Actual,Variance,% Complete\n";
-foreach ($report as $item) {
-    $csv .= implode(',', [
-        $item->jobId,
-        '"' . str_replace('"', '""', $item->jobName ?? '') . '"',
-        $item->budget ?? 0,
-        $item->actual ?? 0,
-        $item->variance ?? 0,
-        $item->percentComplete ?? 0,
-    ]) . "\n";
-}
-
-file_put_contents('cost_to_complete_report.csv', $csv);
-```
+| Field | Type | Description |
+|-------|------|-------------|
+| `materials` | `float` | Materials amount |
+| `resources` | `float` | Resources amount |
+| `resourceHours` | `float` | Resource hours |
 
 ## Limitations
 

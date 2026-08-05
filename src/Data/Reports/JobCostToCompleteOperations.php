@@ -9,6 +9,9 @@ use Simpro\PhpSdk\Simpro\Data\Common\Reference;
 
 /**
  * Job Cost To Complete - Operations View report item.
+ *
+ * Note: the API deprecates RevisedEstimatedBudget in favour of
+ * RevizedEstimatedBudget; both are mapped for backwards compatibility.
  */
 final readonly class JobCostToCompleteOperations
 {
