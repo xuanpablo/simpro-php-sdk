@@ -29,11 +29,11 @@ final readonly class TaxCode
     }
 
     /**
-     * Check if this is a compound tax type.
+     * Check if this is a compound tax type (combined of components).
      */
     public function isCompound(): bool
     {
-        return $this->type === 'Compound';
+        return $this->type === 'Combine';
     }
 
     /**

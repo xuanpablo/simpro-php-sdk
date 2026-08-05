@@ -29,14 +29,14 @@ it('handles missing optional fields', function () {
 
 it('checks if single tax type', function () {
     $single = TaxCode::fromArray(['ID' => 1, 'Type' => 'Single']);
-    $compound = TaxCode::fromArray(['ID' => 2, 'Type' => 'Compound']);
+    $combine = TaxCode::fromArray(['ID' => 2, 'Type' => 'Combine']);
 
     expect($single->isSingle())->toBeTrue()
-        ->and($compound->isSingle())->toBeFalse();
+        ->and($combine->isSingle())->toBeFalse();
 });
 
 it('checks if compound tax type', function () {
-    $compound = TaxCode::fromArray(['ID' => 1, 'Type' => 'Compound']);
+    $compound = TaxCode::fromArray(['ID' => 1, 'Type' => 'Combine']);
     $single = TaxCode::fromArray(['ID' => 2, 'Type' => 'Single']);
 
     expect($compound->isCompound())->toBeTrue()

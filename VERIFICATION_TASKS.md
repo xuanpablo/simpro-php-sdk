@@ -976,16 +976,16 @@ Verify these shared DTOs are accurate across all usages:
 
 | DTO | Status | Notes |
 |-----|--------|-------|
-| `Money.php` | [ ] | ExTax, Tax, IncTax, TaxCode |
-| `Reference.php` | [ ] | ID, Name pairs |
-| `Address.php` | [ ] | Street, City, State, Postcode, Country |
-| `CustomField.php` | [ ] | Generic custom field structure |
-| `Attachment.php` | [ ] | Context-specific fields (public, email, default, base64Data) |
-| `Note.php` | [ ] | Subject, note, dates, references |
-| `StaffReference.php` | [ ] | Employee/Contractor/Plant references |
-| `TaxCode.php` | [ ] | ID, code, type, rate |
-| `NoteReference.php` | [ ] | Reference info for notes |
-| `NoteAttachment.php` | [ ] | Simplified attachment for notes |
+| `Money.php` | [x] | Verified vs Jobs/Quotes CostCenter `Total` (ExTax, Tax, IncTax, TaxCode) and AssetType `AddOnPrice` (no TaxCode) — clean |
+| `Reference.php` | [x] | Verified vs pervasive {ID:int, Name:string} shape (1725 usages) — clean |
+| `Address.php` | [x] | Verified vs all 170 Address-object usages — identical 5-field shape (Address, City, State, PostalCode, Country) |
+| `CustomField.php` | [x] | Verified vs nested {CustomField: {ID, Name, Type, ListItems, IsMandatory}, Value} shape on customers/jobs/quotes customFields — clean |
+| `Attachment.php` | [x] | Verified vs 9 AttachFiles contexts (Jobs/Quotes/Leads: Public+Email; Catalogs/Employees/Contractors: Default; Customers: Public; Licences: neither) + Base64Data via ?display=Base64 — clean |
+| `Note.php` | [x] | Verified vs 6 note entity schemas (Jobs, Quotes, Customers, Invoices, CreditNotes, RecurringJobs) — clean; Visibility (jobs/quotes only) handled by dedicated note DTOs, flagged |
+| `StaffReference.php` | [x] | Verified vs 686 {ID, Name, Type, TypeId} usages; Type enum employee/contractor/plant matches helpers — clean |
+| `TaxCode.php` | [x] | Verified vs setup taxCodes + nested TaxCode schemas; fixed isCompound() to check 'Combine' (swagger enum: Single/Component/Combine — 'Compound' never occurs) |
+| `NoteReference.php` | [x] | Verified vs note `Reference` object {Type, Number, Text} (Text required, others nullable) — clean |
+| `NoteAttachment.php` | [x] | Verified vs note `Attachments` items {_href, FileName} — clean |
 
 ---
 
@@ -1040,7 +1040,7 @@ Verify these shared DTOs are accurate across all usages:
 | - Materials (5)    | [x]      | 4            | 4               |
 | - Custom Fields (19) | [x]    | 3            | 3               |
 | - Asset Types (8)  | [x]      | 14           | 14              |
-| Common DTOs        | [ ]      | 0            | 0               |
+| Common DTOs        | [x]      | 1            | 1               |
 
 ---
 
