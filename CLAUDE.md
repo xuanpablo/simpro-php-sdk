@@ -29,7 +29,7 @@ composer review
 
 ## Architecture
 
-This is a PHP SDK for the Simpro API built on [Saloon v3](https://docs.saloon.dev/). The namespace is `Simpro\PhpSdk\Simpro`.
+This is a PHP SDK for the Simpro API built on [Saloon v4](https://docs.saloon.dev/). The namespace is `Simpro\PhpSdk\Simpro`.
 
 ### Layer Structure
 
