@@ -88,13 +88,14 @@ Track documentation for each implemented resource:
 | Invoices | [x] `docs/invoices-resource.md` | [x] | COMPLETE |
 | Schedules | [x] `docs/schedules-resource.md` | [x] | COMPLETE |
 | Employees | [x] `docs/employees-resource.md` | [x] | COMPLETE |
-| Contractors | [ ] `docs/contractors-resource.md` | [ ] | TODO |
+| Contractors | [x] `docs/contractors-resource.md` | [x] | COMPLETE |
 | CurrentUser | [x] `docs/current-user-resource.md` | [x] | COMPLETE |
 | Reports | [x] `docs/reports-resource.md` | [x] | COMPLETE |
 | Setup | [x] `docs/setup-resource.md` | [x] | COMPLETE |
 | Notes | [x] `docs/notes-resource.md` | [x] | COMPLETE |
 | JobCostCenters | [x] `docs/job-cost-centers-resource.md` | [x] | COMPLETE |
 | JobWorkOrders | [x] `docs/job-work-orders-resource.md` | [x] | COMPLETE |
+| Sites | [x] `docs/sites-resource.md` | [x] | COMPLETE |
 
 ### Documentation Workflow
 
