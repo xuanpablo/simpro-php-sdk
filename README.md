@@ -75,7 +75,7 @@ foreach ($companies->items() as $company) {
 }
 ```
 
-Behind the scenes, the SDK uses [Saloon](https://docs.saloon.dev/) v3 to make HTTP requests.
+Behind the scenes, the SDK uses [Saloon](https://docs.saloon.dev/) v4 to make HTTP requests.
 
 **Note:** This SDK is in early development. API resources and endpoints are being actively developed.
 
@@ -812,6 +812,8 @@ The SDK provides resource-based APIs for working with different Simpro entities.
 - **[Schedules](docs/schedules-resource.md)** - View job and activity schedules (read-only)
 - **[Activity Schedules](docs/activity-schedules-resource.md)** - Manage scheduled activities for staff members (full CRUD)
 - **[Employees](docs/employees-resource.md)** - Employee management with full CRUD operations and nested resources (timesheets, licences, custom fields, attachments)
+- **[Contractors](docs/contractors-resource.md)** - Contractor management with full CRUD operations, licences, timesheets, contractor invoices and jobs
+- **[Sites](docs/sites-resource.md)** - Site management with full CRUD, bulk operations, contacts and custom fields
 - **[CurrentUser](docs/current-user-resource.md)** - Get authenticated user information
 - **[Reports](docs/reports-resource.md)** - Access job cost-to-complete reports (financial and operations)
 - **[Notes](docs/notes-resource.md)** - List customer notes across all customers with basic and detailed views (read-only)
