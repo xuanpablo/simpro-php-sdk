@@ -8,6 +8,7 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\Request;
 use Saloon\PaginationPlugin\Contracts\Paginatable;
 use Simpro\PhpSdk\Simpro\Connectors\SimproApiKeyConnector;
+use Simpro\PhpSdk\Simpro\Paginators\SimproPaginator;
 
 // Create a dummy request for testing
 final class DummyApiKeyRequest extends Request
@@ -102,5 +103,5 @@ test('it creates paginator for requests', function () {
 
     $paginator = $connector->paginate(new PaginatableDummyApiKeyRequest);
 
-    expect($paginator)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Paginators\SimproPaginator::class);
+    expect($paginator)->toBeInstanceOf(SimproPaginator::class);
 });

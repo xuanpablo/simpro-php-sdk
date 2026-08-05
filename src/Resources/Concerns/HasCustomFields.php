@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 namespace Simpro\PhpSdk\Simpro\Resources\Concerns;
 
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Http\Request;
 use Saloon\Http\Response;
+use Saloon\PaginationPlugin\Contracts\Paginatable;
+use Saloon\Traits\Body\HasJsonBody;
 use Simpro\PhpSdk\Simpro\Data\Common\CustomField;
 use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 
@@ -25,9 +30,9 @@ trait HasCustomFields
      */
     public function listCustomFields(): QueryBuilder
     {
-        $request = new class($this->getBasePath()) extends \Saloon\Http\Request implements \Saloon\PaginationPlugin\Contracts\Paginatable
+        $request = new class($this->getBasePath()) extends Request implements Paginatable
         {
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::GET;
+            protected Method $method = Method::GET;
 
             public function __construct(private readonly string $basePath) {}
 
@@ -37,7 +42,7 @@ trait HasCustomFields
             }
 
             /** @return array<CustomField> */
-            public function createDtoFromResponse(\Saloon\Http\Response $response): array
+            public function createDtoFromResponse(Response $response): array
             {
                 return array_map(
                     fn (array $item) => CustomField::fromArray($item),
@@ -56,9 +61,9 @@ trait HasCustomFields
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $customFieldId) extends \Saloon\Http\Request
+        $request = new class($basePath, $customFieldId) extends Request
         {
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::GET;
+            protected Method $method = Method::GET;
 
             public function __construct(
                 private readonly string $basePath,
@@ -70,7 +75,7 @@ trait HasCustomFields
                 return "{$this->basePath}/customFields/{$this->customFieldId}";
             }
 
-            public function createDtoFromResponse(\Saloon\Http\Response $response): CustomField
+            public function createDtoFromResponse(Response $response): CustomField
             {
                 return CustomField::fromArray($response->json());
             }
@@ -88,11 +93,11 @@ trait HasCustomFields
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $customFieldId, $data) extends \Saloon\Http\Request implements \Saloon\Contracts\Body\HasBody
+        $request = new class($basePath, $customFieldId, $data) extends Request implements HasBody
         {
-            use \Saloon\Traits\Body\HasJsonBody;
+            use HasJsonBody;
 
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::PATCH;
+            protected Method $method = Method::PATCH;
 
             public function __construct(
                 private readonly string $basePath,

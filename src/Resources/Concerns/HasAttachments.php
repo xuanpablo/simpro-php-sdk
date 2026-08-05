@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 namespace Simpro\PhpSdk\Simpro\Resources\Concerns;
 
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Http\Request;
 use Saloon\Http\Response;
+use Saloon\PaginationPlugin\Contracts\Paginatable;
+use Saloon\Traits\Body\HasJsonBody;
 use Simpro\PhpSdk\Simpro\Data\Common\Attachment;
 use Simpro\PhpSdk\Simpro\Data\Common\Reference;
 use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
@@ -26,9 +31,9 @@ trait HasAttachments
      */
     public function listAttachments(): QueryBuilder
     {
-        $request = new class($this->getBasePath()) extends \Saloon\Http\Request implements \Saloon\PaginationPlugin\Contracts\Paginatable
+        $request = new class($this->getBasePath()) extends Request implements Paginatable
         {
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::GET;
+            protected Method $method = Method::GET;
 
             public function __construct(private readonly string $basePath) {}
 
@@ -38,7 +43,7 @@ trait HasAttachments
             }
 
             /** @return array<Attachment> */
-            public function createDtoFromResponse(\Saloon\Http\Response $response): array
+            public function createDtoFromResponse(Response $response): array
             {
                 return array_map(
                     fn (array $item) => Attachment::fromArray($item),
@@ -57,9 +62,9 @@ trait HasAttachments
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $fileId) extends \Saloon\Http\Request
+        $request = new class($basePath, $fileId) extends Request
         {
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::GET;
+            protected Method $method = Method::GET;
 
             public function __construct(
                 private readonly string $basePath,
@@ -71,7 +76,7 @@ trait HasAttachments
                 return "{$this->basePath}/attachments/files/{$this->fileId}";
             }
 
-            public function createDtoFromResponse(\Saloon\Http\Response $response): Attachment
+            public function createDtoFromResponse(Response $response): Attachment
             {
                 return Attachment::fromArray($response->json());
             }
@@ -90,11 +95,11 @@ trait HasAttachments
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $data) extends \Saloon\Http\Request implements \Saloon\Contracts\Body\HasBody
+        $request = new class($basePath, $data) extends Request implements HasBody
         {
-            use \Saloon\Traits\Body\HasJsonBody;
+            use HasJsonBody;
 
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::POST;
+            protected Method $method = Method::POST;
 
             public function __construct(
                 private readonly string $basePath,
@@ -112,7 +117,7 @@ trait HasAttachments
                 return $this->data;
             }
 
-            public function createDtoFromResponse(\Saloon\Http\Response $response): int
+            public function createDtoFromResponse(Response $response): int
             {
                 return (int) $response->json()['ID'];
             }
@@ -130,11 +135,11 @@ trait HasAttachments
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $fileId, $data) extends \Saloon\Http\Request implements \Saloon\Contracts\Body\HasBody
+        $request = new class($basePath, $fileId, $data) extends Request implements HasBody
         {
-            use \Saloon\Traits\Body\HasJsonBody;
+            use HasJsonBody;
 
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::PATCH;
+            protected Method $method = Method::PATCH;
 
             public function __construct(
                 private readonly string $basePath,
@@ -164,9 +169,9 @@ trait HasAttachments
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $fileId) extends \Saloon\Http\Request
+        $request = new class($basePath, $fileId) extends Request
         {
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::DELETE;
+            protected Method $method = Method::DELETE;
 
             public function __construct(
                 private readonly string $basePath,
@@ -187,9 +192,9 @@ trait HasAttachments
      */
     public function listAttachmentFolders(): QueryBuilder
     {
-        $request = new class($this->getBasePath()) extends \Saloon\Http\Request implements \Saloon\PaginationPlugin\Contracts\Paginatable
+        $request = new class($this->getBasePath()) extends Request implements Paginatable
         {
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::GET;
+            protected Method $method = Method::GET;
 
             public function __construct(private readonly string $basePath) {}
 
@@ -199,7 +204,7 @@ trait HasAttachments
             }
 
             /** @return array<Reference> */
-            public function createDtoFromResponse(\Saloon\Http\Response $response): array
+            public function createDtoFromResponse(Response $response): array
             {
                 return array_map(
                     fn (array $item) => Reference::fromArray($item),
@@ -221,11 +226,11 @@ trait HasAttachments
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $data) extends \Saloon\Http\Request implements \Saloon\Contracts\Body\HasBody
+        $request = new class($basePath, $data) extends Request implements HasBody
         {
-            use \Saloon\Traits\Body\HasJsonBody;
+            use HasJsonBody;
 
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::POST;
+            protected Method $method = Method::POST;
 
             public function __construct(
                 private readonly string $basePath,
@@ -243,7 +248,7 @@ trait HasAttachments
                 return $this->data;
             }
 
-            public function createDtoFromResponse(\Saloon\Http\Response $response): int
+            public function createDtoFromResponse(Response $response): int
             {
                 return (int) $response->json()['ID'];
             }
@@ -259,9 +264,9 @@ trait HasAttachments
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $folderId) extends \Saloon\Http\Request
+        $request = new class($basePath, $folderId) extends Request
         {
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::DELETE;
+            protected Method $method = Method::DELETE;
 
             public function __construct(
                 private readonly string $basePath,

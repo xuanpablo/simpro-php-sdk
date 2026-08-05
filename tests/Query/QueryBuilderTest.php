@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\LazyCollection;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Companies\CompanyListItem;
@@ -431,7 +432,7 @@ describe('QueryBuilder terminal methods', function () {
 
         $collection = $this->sdk->companies()->list()->collect();
 
-        expect($collection)->toBeInstanceOf(Illuminate\Support\LazyCollection::class);
+        expect($collection)->toBeInstanceOf(LazyCollection::class);
     });
 
     it('first() returns the first item', function () {

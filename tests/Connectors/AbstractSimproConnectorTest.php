@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Saloon\Contracts\Authenticator;
 use Saloon\Enums\Method;
+use Saloon\Http\Auth\TokenAuthenticator;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\Request;
@@ -17,7 +18,7 @@ final class TestConnector extends AbstractSimproConnector
 {
     protected function defaultAuth(): Authenticator
     {
-        return new \Saloon\Http\Auth\TokenAuthenticator('test-token');
+        return new TokenAuthenticator('test-token');
     }
 }
 

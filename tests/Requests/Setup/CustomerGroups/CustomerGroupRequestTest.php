@@ -6,6 +6,7 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Setup\CustomerGroup;
 use Simpro\PhpSdk\Simpro\Data\Setup\CustomerGroupListItem;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\CustomerGroups\GetCustomerGroupRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\CustomerGroups\ListCustomerGroupsRequest;
 
@@ -59,7 +60,7 @@ it('can access customer groups via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->customerGroups()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can get customer group via setup resource', function () {

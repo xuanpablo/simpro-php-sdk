@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Saloon\Http\Response;
 use Simpro\PhpSdk\Simpro\Data\Setup\Prebuilds\Prebuild;
 use Simpro\PhpSdk\Simpro\Requests\Setup\Prebuilds\GetPrebuildRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\Prebuilds\ListPrebuildsRequest;
@@ -20,7 +21,7 @@ it('builds get endpoint with company + prebuild id', function (): void {
 
 it('list dto factory returns array of Prebuild', function (): void {
     $request = new ListPrebuildsRequest(0);
-    $response = Mockery::mock(\Saloon\Http\Response::class);
+    $response = Mockery::mock(Response::class);
     $response->shouldReceive('json')->andReturn([
         ['ID' => 1, 'Name' => 'A', 'Materials' => 5, 'MaterialMarkup' => 0],
         ['ID' => 2, 'Name' => 'B', 'Materials' => 0, 'MaterialMarkup' => 0],

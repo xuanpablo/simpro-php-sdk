@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Simpro\PhpSdk\Simpro\Scopes\Setup\AssetTypes;
 
+use Simpro\PhpSdk\Simpro\Connectors\AbstractSimproConnector;
 use Simpro\PhpSdk\Simpro\Resources\Setup\AssetTypes\AssetTypeFailurePointResource;
 use Simpro\PhpSdk\Simpro\Scopes\AbstractScope;
 
@@ -13,7 +14,7 @@ use Simpro\PhpSdk\Simpro\Scopes\AbstractScope;
 final class AssetTypeServiceLevelScope extends AbstractScope
 {
     public function __construct(
-        \Simpro\PhpSdk\Simpro\Connectors\AbstractSimproConnector $connector,
+        AbstractSimproConnector $connector,
         int $companyId,
         private readonly int|string $assetTypeId,
         private readonly int|string $serviceLevelId,

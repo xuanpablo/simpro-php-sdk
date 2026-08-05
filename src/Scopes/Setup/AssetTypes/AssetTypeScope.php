@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Simpro\PhpSdk\Simpro\Scopes\Setup\AssetTypes;
 
+use Simpro\PhpSdk\Simpro\Connectors\AbstractSimproConnector;
 use Simpro\PhpSdk\Simpro\Resources\Setup\AssetTypes\AssetTypeCustomFieldResource;
 use Simpro\PhpSdk\Simpro\Resources\Setup\AssetTypes\AssetTypeFileResource;
 use Simpro\PhpSdk\Simpro\Resources\Setup\AssetTypes\AssetTypeFolderResource;
@@ -17,7 +18,7 @@ use Simpro\PhpSdk\Simpro\Scopes\AbstractScope;
 final class AssetTypeScope extends AbstractScope
 {
     public function __construct(
-        \Simpro\PhpSdk\Simpro\Connectors\AbstractSimproConnector $connector,
+        AbstractSimproConnector $connector,
         int $companyId,
         private readonly int|string $assetTypeId,
     ) {

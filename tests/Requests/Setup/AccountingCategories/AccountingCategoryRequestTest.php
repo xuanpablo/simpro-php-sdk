@@ -6,6 +6,7 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Setup\AccountingCategory;
 use Simpro\PhpSdk\Simpro\Data\Setup\AccountingCategoryListItem;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\AccountingCategories\CreateAccountingCategoryRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\AccountingCategories\DeleteAccountingCategoryRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\AccountingCategories\GetAccountingCategoryRequest;
@@ -152,7 +153,7 @@ it('can list detailed accounting categories via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->accountingCategories()->listDetailed();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can access accounting categories via setup resource', function () {
@@ -162,7 +163,7 @@ it('can access accounting categories via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->accountingCategories()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can get accounting category via setup resource', function () {

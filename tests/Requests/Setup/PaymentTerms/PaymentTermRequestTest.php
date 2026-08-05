@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Setup\PaymentTerm;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\PaymentTerms\GetPaymentTermRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\PaymentTerms\ListPaymentTermsRequest;
 
@@ -63,7 +64,7 @@ it('can access payment terms via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->paymentTerms()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can get payment term via setup resource', function () {

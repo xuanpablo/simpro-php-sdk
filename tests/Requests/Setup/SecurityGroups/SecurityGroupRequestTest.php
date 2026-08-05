@@ -7,6 +7,7 @@ use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Common\Reference;
 use Simpro\PhpSdk\Simpro\Data\Setup\SecurityGroup;
 use Simpro\PhpSdk\Simpro\Data\Setup\SecurityGroupListItem;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\SecurityGroups\GetSecurityGroupRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\SecurityGroups\ListDetailedSecurityGroupsRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\SecurityGroups\ListSecurityGroupsRequest;
@@ -125,7 +126,7 @@ it('can access security groups via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->securityGroups()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can get security group via setup resource', function () {
@@ -146,5 +147,5 @@ it('can list detailed security groups via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->securityGroups()->listDetailed();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });

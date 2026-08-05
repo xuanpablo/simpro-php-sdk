@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 namespace Simpro\PhpSdk\Simpro\Resources\Concerns;
 
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Http\Request;
 use Saloon\Http\Response;
+use Saloon\PaginationPlugin\Contracts\Paginatable;
+use Saloon\Traits\Body\HasJsonBody;
 use Simpro\PhpSdk\Simpro\Data\Common\Note;
 use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 
@@ -25,9 +30,9 @@ trait HasNotes
      */
     public function listNotes(): QueryBuilder
     {
-        $request = new class($this->getBasePath()) extends \Saloon\Http\Request implements \Saloon\PaginationPlugin\Contracts\Paginatable
+        $request = new class($this->getBasePath()) extends Request implements Paginatable
         {
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::GET;
+            protected Method $method = Method::GET;
 
             public function __construct(private readonly string $basePath) {}
 
@@ -37,7 +42,7 @@ trait HasNotes
             }
 
             /** @return array<Note> */
-            public function createDtoFromResponse(\Saloon\Http\Response $response): array
+            public function createDtoFromResponse(Response $response): array
             {
                 return array_map(
                     fn (array $item) => Note::fromArray($item),
@@ -56,9 +61,9 @@ trait HasNotes
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $noteId) extends \Saloon\Http\Request
+        $request = new class($basePath, $noteId) extends Request
         {
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::GET;
+            protected Method $method = Method::GET;
 
             public function __construct(
                 private readonly string $basePath,
@@ -70,7 +75,7 @@ trait HasNotes
                 return "{$this->basePath}/notes/{$this->noteId}";
             }
 
-            public function createDtoFromResponse(\Saloon\Http\Response $response): Note
+            public function createDtoFromResponse(Response $response): Note
             {
                 return Note::fromArray($response->json());
             }
@@ -89,11 +94,11 @@ trait HasNotes
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $data) extends \Saloon\Http\Request implements \Saloon\Contracts\Body\HasBody
+        $request = new class($basePath, $data) extends Request implements HasBody
         {
-            use \Saloon\Traits\Body\HasJsonBody;
+            use HasJsonBody;
 
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::POST;
+            protected Method $method = Method::POST;
 
             public function __construct(
                 private readonly string $basePath,
@@ -111,7 +116,7 @@ trait HasNotes
                 return $this->data;
             }
 
-            public function createDtoFromResponse(\Saloon\Http\Response $response): int
+            public function createDtoFromResponse(Response $response): int
             {
                 return (int) $response->json()['ID'];
             }
@@ -129,11 +134,11 @@ trait HasNotes
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $noteId, $data) extends \Saloon\Http\Request implements \Saloon\Contracts\Body\HasBody
+        $request = new class($basePath, $noteId, $data) extends Request implements HasBody
         {
-            use \Saloon\Traits\Body\HasJsonBody;
+            use HasJsonBody;
 
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::PATCH;
+            protected Method $method = Method::PATCH;
 
             public function __construct(
                 private readonly string $basePath,
@@ -163,9 +168,9 @@ trait HasNotes
     {
         $basePath = $this->getBasePath();
 
-        $request = new class($basePath, $noteId) extends \Saloon\Http\Request
+        $request = new class($basePath, $noteId) extends Request
         {
-            protected \Saloon\Enums\Method $method = \Saloon\Enums\Method::DELETE;
+            protected Method $method = Method::DELETE;
 
             public function __construct(
                 private readonly string $basePath,

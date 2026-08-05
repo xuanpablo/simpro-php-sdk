@@ -6,6 +6,7 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Setup\BusinessGroup;
 use Simpro\PhpSdk\Simpro\Data\Setup\BusinessGroupListItem;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\BusinessGroups\CreateBusinessGroupRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\BusinessGroups\DeleteBusinessGroupRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\BusinessGroups\GetBusinessGroupRequest;
@@ -115,7 +116,7 @@ it('can access business groups via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->businessGroups()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can get business group via setup resource', function () {
@@ -203,5 +204,5 @@ it('can access listDetailed via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->businessGroups()->listDetailed();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });

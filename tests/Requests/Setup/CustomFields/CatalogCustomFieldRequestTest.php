@@ -6,6 +6,7 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Setup\CustomField;
 use Simpro\PhpSdk\Simpro\Data\Setup\CustomFieldListItem;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\CustomFields\Catalogs\CreateCatalogCustomFieldRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\CustomFields\Catalogs\DeleteCatalogCustomFieldRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\CustomFields\Catalogs\GetCatalogCustomFieldRequest;
@@ -120,7 +121,7 @@ it('can access catalog custom fields via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->customFields()->catalogs()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can get catalog custom field via setup resource', function () {

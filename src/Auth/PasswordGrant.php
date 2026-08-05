@@ -7,7 +7,9 @@ namespace Simpro\PhpSdk\Simpro\Auth;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use Saloon\Http\Auth\AccessTokenAuthenticator;
+use Saloon\Http\Connector;
 use Saloon\Http\Response;
+use Saloon\Traits\OAuth2\HasOAuthConfig;
 use Simpro\PhpSdk\Simpro\Auth\Requests\GetPasswordAccessTokenRequest;
 use Simpro\PhpSdk\Simpro\Auth\Requests\GetPasswordRefreshTokenRequest;
 
@@ -22,8 +24,8 @@ use Simpro\PhpSdk\Simpro\Auth\Requests\GetPasswordRefreshTokenRequest;
  * follow the same convention of leaving the host class responsible for
  * composing the OAuth config trait.
  *
- * @mixin \Saloon\Traits\OAuth2\HasOAuthConfig
- * @mixin \Saloon\Http\Connector
+ * @mixin HasOAuthConfig
+ * @mixin Connector
  *
  * @phpstan-ignore trait.unused
  */

@@ -6,6 +6,7 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Setup\ChartOfAccount;
 use Simpro\PhpSdk\Simpro\Data\Setup\ChartOfAccountListItem;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\ChartOfAccounts\CreateChartOfAccountRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\ChartOfAccounts\DeleteChartOfAccountRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\ChartOfAccounts\GetChartOfAccountRequest;
@@ -116,7 +117,7 @@ it('can access chart of accounts via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->chartOfAccounts()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can get chart of account via setup resource', function () {

@@ -6,6 +6,7 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Setup\PaymentMethod;
 use Simpro\PhpSdk\Simpro\Data\Setup\PaymentMethodListItem;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\PaymentMethods\GetPaymentMethodRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\PaymentMethods\ListPaymentMethodsRequest;
 
@@ -62,7 +63,7 @@ it('can access payment methods via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->paymentMethods()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can get payment method via setup resource', function () {

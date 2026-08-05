@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Simpro\PhpSdk\Simpro\Connectors;
 
 use Saloon\CachePlugin\Contracts\Cacheable;
+use Saloon\Http\Connector;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
 use Saloon\PaginationPlugin\Contracts\HasPagination;
@@ -47,7 +48,7 @@ use Throwable;
  *
  * Provides shared functionality for both OAuth and API Key authentication methods.
  */
-abstract class AbstractSimproConnector extends \Saloon\Http\Connector implements Cacheable, HasPagination
+abstract class AbstractSimproConnector extends Connector implements Cacheable, HasPagination
 {
     use AcceptsJson;
     use AlwaysThrowOnErrors;

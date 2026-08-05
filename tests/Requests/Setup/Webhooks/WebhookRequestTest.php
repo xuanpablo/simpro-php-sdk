@@ -6,6 +6,7 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Setup\Webhook;
 use Simpro\PhpSdk\Simpro\Data\Setup\WebhookListItem;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\Webhooks\CreateWebhookRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\Webhooks\DeleteWebhookRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\Webhooks\GetWebhookRequest;
@@ -121,7 +122,7 @@ it('can access webhooks via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->webhooks()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can get webhook via setup resource', function () {

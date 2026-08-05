@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use Illuminate\Contracts\Cache\Repository;
+use League\Flysystem\Filesystem;
+use Psr\SimpleCache\CacheInterface;
 use Saloon\CachePlugin\Contracts\Driver;
 use Saloon\CachePlugin\Drivers\FlysystemDriver;
 use Saloon\CachePlugin\Drivers\LaravelCacheDriver;
@@ -36,7 +39,7 @@ test('it can be created with custom key prefix', function () {
 });
 
 test('psr16 factory creates config with PsrCacheDriver', function () {
-    $cache = Mockery::mock(\Psr\SimpleCache\CacheInterface::class);
+    $cache = Mockery::mock(CacheInterface::class);
     $config = CacheConfig::psr16($cache);
 
     expect($config->driver)->toBeInstanceOf(PsrCacheDriver::class);
@@ -45,21 +48,21 @@ test('psr16 factory creates config with PsrCacheDriver', function () {
 });
 
 test('psr16 factory accepts custom expiry', function () {
-    $cache = Mockery::mock(\Psr\SimpleCache\CacheInterface::class);
+    $cache = Mockery::mock(CacheInterface::class);
     $config = CacheConfig::psr16($cache, expiryInSeconds: 600);
 
     expect($config->expiryInSeconds)->toBe(600);
 });
 
 test('psr16 factory accepts custom key prefix', function () {
-    $cache = Mockery::mock(\Psr\SimpleCache\CacheInterface::class);
+    $cache = Mockery::mock(CacheInterface::class);
     $config = CacheConfig::psr16($cache, keyPrefix: 'my-prefix');
 
     expect($config->keyPrefix)->toBe('my-prefix');
 });
 
 test('laravel factory creates config with LaravelCacheDriver', function () {
-    $cache = Mockery::mock(\Illuminate\Contracts\Cache\Repository::class);
+    $cache = Mockery::mock(Repository::class);
     $config = CacheConfig::laravel($cache);
 
     expect($config->driver)->toBeInstanceOf(LaravelCacheDriver::class);
@@ -68,21 +71,21 @@ test('laravel factory creates config with LaravelCacheDriver', function () {
 });
 
 test('laravel factory accepts custom expiry', function () {
-    $cache = Mockery::mock(\Illuminate\Contracts\Cache\Repository::class);
+    $cache = Mockery::mock(Repository::class);
     $config = CacheConfig::laravel($cache, expiryInSeconds: 900);
 
     expect($config->expiryInSeconds)->toBe(900);
 });
 
 test('laravel factory accepts custom key prefix', function () {
-    $cache = Mockery::mock(\Illuminate\Contracts\Cache\Repository::class);
+    $cache = Mockery::mock(Repository::class);
     $config = CacheConfig::laravel($cache, keyPrefix: 'laravel-prefix');
 
     expect($config->keyPrefix)->toBe('laravel-prefix');
 });
 
 test('flysystem factory creates config with FlysystemDriver', function () {
-    $filesystem = Mockery::mock(\League\Flysystem\Filesystem::class);
+    $filesystem = Mockery::mock(Filesystem::class);
     $config = CacheConfig::flysystem($filesystem);
 
     expect($config->driver)->toBeInstanceOf(FlysystemDriver::class);
@@ -91,14 +94,14 @@ test('flysystem factory creates config with FlysystemDriver', function () {
 });
 
 test('flysystem factory accepts custom expiry', function () {
-    $filesystem = Mockery::mock(\League\Flysystem\Filesystem::class);
+    $filesystem = Mockery::mock(Filesystem::class);
     $config = CacheConfig::flysystem($filesystem, expiryInSeconds: 1200);
 
     expect($config->expiryInSeconds)->toBe(1200);
 });
 
 test('flysystem factory accepts custom key prefix', function () {
-    $filesystem = Mockery::mock(\League\Flysystem\Filesystem::class);
+    $filesystem = Mockery::mock(Filesystem::class);
     $config = CacheConfig::flysystem($filesystem, keyPrefix: 'fs-prefix');
 
     expect($config->keyPrefix)->toBe('fs-prefix');

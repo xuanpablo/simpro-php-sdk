@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Saloon\CachePlugin\Contracts\Driver;
+use Saloon\Http\PendingRequest;
 use Simpro\PhpSdk\Simpro\Cache\CacheConfig;
 use Simpro\PhpSdk\Simpro\Connectors\SimproApiKeyConnector;
 use Simpro\PhpSdk\Simpro\Connectors\SimproOAuthConnector;
@@ -90,7 +91,7 @@ test('cache key uses hostname-based prefix for isolation', function () {
     $method2->setAccessible(true);
 
     // Create a mock PendingRequest for testing
-    $pendingRequest = Mockery::mock(\Saloon\Http\PendingRequest::class);
+    $pendingRequest = Mockery::mock(PendingRequest::class);
     $pendingRequest->shouldReceive('getUrl')->andReturn('https://example.simprosuite.com/api/v1.0/companies');
     $pendingRequest->shouldReceive('headers->all')->andReturn(['Accept' => 'application/json']);
     $pendingRequest->shouldReceive('query->all')->andReturn([]);
@@ -117,7 +118,7 @@ test('cache key includes custom prefix when configured', function () {
     $method = $reflection->getMethod('cacheKey');
     $method->setAccessible(true);
 
-    $pendingRequest = Mockery::mock(\Saloon\Http\PendingRequest::class);
+    $pendingRequest = Mockery::mock(PendingRequest::class);
     $pendingRequest->shouldReceive('getUrl')->andReturn('https://example.simprosuite.com/api/v1.0/companies');
     $pendingRequest->shouldReceive('headers->all')->andReturn(['Accept' => 'application/json']);
     $pendingRequest->shouldReceive('query->all')->andReturn([]);
@@ -231,7 +232,7 @@ test('cache key returns null when caching disabled', function () {
     $method = $reflection->getMethod('cacheKey');
     $method->setAccessible(true);
 
-    $pendingRequest = Mockery::mock(\Saloon\Http\PendingRequest::class);
+    $pendingRequest = Mockery::mock(PendingRequest::class);
 
     $key = $method->invoke($connector, $pendingRequest);
 
@@ -252,7 +253,7 @@ test('cache key handles base URL without host', function () {
     $method = $reflection->getMethod('cacheKey');
     $method->setAccessible(true);
 
-    $pendingRequest = Mockery::mock(\Saloon\Http\PendingRequest::class);
+    $pendingRequest = Mockery::mock(PendingRequest::class);
     $pendingRequest->shouldReceive('getUrl')->andReturn('/api/v1.0/companies');
     $pendingRequest->shouldReceive('headers->all')->andReturn(['Accept' => 'application/json']);
     $pendingRequest->shouldReceive('query->all')->andReturn([]);

@@ -6,6 +6,7 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Setup\DetailedTaxCode;
 use Simpro\PhpSdk\Simpro\Data\Setup\TaxCode;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\TaxCodes\ListDetailedTaxCodesRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\TaxCodes\ListTaxCodesRequest;
 
@@ -48,7 +49,7 @@ it('can access tax codes via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->taxCodes()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('sends list detailed tax codes request to correct endpoint', function () {
@@ -96,5 +97,5 @@ it('can access detailed tax codes via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->taxCodes()->listDetailed();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });

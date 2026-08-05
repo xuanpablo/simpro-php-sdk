@@ -8,6 +8,7 @@ use Simpro\PhpSdk\Simpro\Data\Common\Reference;
 use Simpro\PhpSdk\Simpro\Data\Setup\CostCenterRates;
 use Simpro\PhpSdk\Simpro\Data\Setup\SetupCostCenter;
 use Simpro\PhpSdk\Simpro\Data\Setup\SetupCostCenterListItem;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\CostCenters\CreateSetupCostCenterRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\CostCenters\DeleteSetupCostCenterRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\CostCenters\GetSetupCostCenterRequest;
@@ -123,7 +124,7 @@ it('can access cost centers via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->costCenters()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can get cost center via setup resource', function () {

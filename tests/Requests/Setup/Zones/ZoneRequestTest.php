@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Simpro\PhpSdk\Simpro\Data\Setup\Zone;
+use Simpro\PhpSdk\Simpro\Query\QueryBuilder;
 use Simpro\PhpSdk\Simpro\Requests\Setup\Zones\GetZoneRequest;
 use Simpro\PhpSdk\Simpro\Requests\Setup\Zones\ListZonesRequest;
 
@@ -57,7 +58,7 @@ it('can access zones via setup resource', function () {
 
     $queryBuilder = $this->sdk->setup(0)->zones()->list();
 
-    expect($queryBuilder)->toBeInstanceOf(\Simpro\PhpSdk\Simpro\Query\QueryBuilder::class);
+    expect($queryBuilder)->toBeInstanceOf(QueryBuilder::class);
 });
 
 it('can get zone via setup resource', function () {
