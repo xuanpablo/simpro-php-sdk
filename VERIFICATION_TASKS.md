@@ -836,6 +836,140 @@ Many Simpro API list endpoints support returning the full detailed DTO instead o
 
 ---
 
+### 13. Contractors Resource
+**Files:** `src/Resources/ContractorResource.php`, `src/Data/Contractors/`
+
+| Check | Status | Notes |
+|-------|--------|-------|
+| List endpoint | [ ] | GET /api/v1.0/companies/{companyID}/contractors/ |
+| Get endpoint | [ ] | GET /api/v1.0/companies/{companyID}/contractors/{contractorID} |
+| Create endpoint | [ ] | POST |
+| Update endpoint | [ ] | PATCH |
+| Delete endpoint | [ ] | DELETE |
+| Response DTO (List) | [ ] | |
+| Response DTO (Detail) | [ ] | |
+| Detailed list support | [ ] | listDetailed() implemented |
+| Request body DTO | [ ] | |
+| Tests | [ ] | |
+
+#### 13.1 Contractor Sub-resources
+- [ ] Attachments (Files & Folders)
+- [ ] Custom Fields
+- [ ] Licences (+ Licence Attachments)
+- [ ] Timesheets
+
+#### 13.2 Contractor Invoices Resource
+**Files:** `src/Resources/ContractorInvoiceResource.php`, `src/Data/ContractorInvoices/`
+
+| Check | Status | Notes |
+|-------|--------|-------|
+| CRUD endpoints | [ ] | 19 request classes incl. attachments, customFields, variances |
+| Response DTOs | [ ] | |
+| Tests | [ ] | |
+
+#### 13.3 Contractor Jobs Resource
+**Files:** `src/Resources/ContractorJobResource.php`, `src/Data/ContractorJobs/`
+
+| Check | Status | Notes |
+|-------|--------|-------|
+| Endpoints | [ ] | 3 request classes |
+| Response DTOs | [ ] | |
+| Tests | [ ] | |
+
+---
+
+### 14. Sites Resource
+**Files:** `src/Resources/SiteResource.php`, `src/Data/Sites/`
+
+| Check | Status | Notes |
+|-------|--------|-------|
+| List endpoint | [ ] | GET /api/v1.0/companies/{companyID}/sites/ |
+| Get endpoint | [ ] | GET /api/v1.0/companies/{companyID}/sites/{siteID} |
+| Create endpoint | [ ] | POST |
+| Update endpoint | [ ] | PATCH |
+| Delete endpoint | [ ] | DELETE |
+| Bulk operations | [ ] | bulkCreate(), bulkUpdate(), bulkDelete() |
+| Response DTO (List) | [ ] | |
+| Response DTO (Detail) | [ ] | |
+| Detailed list support | [ ] | listDetailed() implemented |
+| Request body DTO | [ ] | |
+| Nested scopes (contacts, customFields) | [ ] | SiteScope |
+| Tests | [ ] | |
+
+---
+
+### 15. Tasks Resource
+**Files:** `src/Resources/TaskResource.php`, `src/Data/Tasks/`
+
+| Check | Status | Notes |
+|-------|--------|-------|
+| List endpoint | [ ] | GET /api/v1.0/companies/{companyID}/tasks/ |
+| Detailed list support | [ ] | listDetailed() implemented |
+| Response DTO (List) | [ ] | |
+| Response DTO (Detail) | [ ] | |
+| Tests | [ ] | |
+
+---
+
+### 16. Customer Assets Resource
+**Files:** `src/Resources/CustomerAssetResource.php`, `src/Data/CustomerAssets/`
+
+| Check | Status | Notes |
+|-------|--------|-------|
+| List endpoint | [ ] | GET /api/v1.0/companies/{companyID}/customerAssets/ |
+| Detailed list support | [ ] | listDetailed() implemented |
+| Response DTO (List) | [ ] | |
+| Response DTO (Detail) | [ ] | |
+| Tests | [ ] | |
+
+---
+
+### 17. Notes Resource
+**Files:** `src/Resources/NoteResource.php`, `src/Data/Notes/`
+
+| Check | Status | Notes |
+|-------|--------|-------|
+| Customer notes list | [ ] | customers(), customersDetailed() |
+| Job notes list | [ ] | jobs(), jobsDetailed() |
+| Response DTOs | [ ] | |
+| Tests | [ ] | |
+
+---
+
+### 18. Job Cost Centers Resource
+**Files:** `src/Resources/JobCostCenterResource.php`, `src/Data/JobCostCenters/`
+
+| Check | Status | Notes |
+|-------|--------|-------|
+| List endpoint | [ ] | GET /api/v1.0/companies/{companyID}/jobCostCenters/ |
+| Response DTOs | [ ] | |
+| Tests | [ ] | |
+
+---
+
+### 19. Job Work Orders Resource
+**Files:** `src/Resources/JobWorkOrderResource.php`, `src/Data/JobWorkOrders/`
+
+| Check | Status | Notes |
+|-------|--------|-------|
+| List endpoint | [ ] | GET /api/v1.0/companies/{companyID}/jobWorkOrders/ |
+| Detailed list support | [ ] | listDetailed() implemented |
+| Response DTOs | [ ] | |
+| Tests | [ ] | |
+
+---
+
+### 20. Bulk Operations
+**Files:** `src/Requests/Bulk/`, `src/Data/Bulk/`
+
+| Check | Status | Notes |
+|-------|--------|-------|
+| Bulk create/update/delete requests | [ ] | Generic requests reused across resources |
+| BulkResponse DTO | [ ] | |
+| Tests | [ ] | |
+
+---
+
 ## Common DTOs
 
 Verify these shared DTOs are accurate across all usages:
@@ -870,6 +1004,14 @@ Verify these shared DTOs are accurate across all usages:
 | Invoices           | [x]      | 15+          | 15+             |
 | Employees          | [ ]      | 0            | 0               |
 | Reports            | [ ]      | 0            | 0               |
+| Contractors        | [ ]      | 0            | 0               |
+| Sites              | [ ]      | 0            | 0               |
+| Tasks              | [ ]      | 0            | 0               |
+| Customer Assets    | [ ]      | 0            | 0               |
+| Notes              | [ ]      | 0            | 0               |
+| Job Cost Centers   | [ ]      | 0            | 0               |
+| Job Work Orders    | [ ]      | 0            | 0               |
+| Bulk Operations    | [ ]      | 0            | 0               |
 | Setup (all sub-resources) | [x] | 71        | 71              |
 | - Currencies       | [x]      | 0            | 0               |
 | - Zones            | [x]      | 0            | 0               |
