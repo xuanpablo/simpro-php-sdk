@@ -24,10 +24,10 @@ This file serves as the single source of truth for SDK development progress, arc
 | Category | Implemented | Remaining | Total |
 |----------|-------------|-----------|-------|
 | Companies | 2 | ~200 | ~202 |
-| Jobs | 118 | ~3 | ~121 |
+| Jobs | 118 | ~6 | ~124 |
 | Customers | 54 | ~19 | ~73 |
 | Quotes | 75 | ~37 | ~112 |
-| Invoices | 25 | ~0 | ~25 |
+| Invoices | 25 | ~8 | ~33 |
 | Schedules | 2 | ~28 | ~30 |
 | Employees | 29 | ~0 | ~29 |
 | Contractors | 29 | ~11 | ~40 |
@@ -41,29 +41,31 @@ This file serves as the single source of truth for SDK development progress, arc
 | **Other** | 43 | ~604 | ~647 |
 | **Total** | **686** | **680** | **1366** |
 
+> Category rows are derived from checklist line counts; the Total row is pinned to the 1366 operations in the swagger spec. Category totals intentionally exceed the spec where the checklist tracks endpoints the SDK will not implement (8 deprecated job-invoice lines) and include approximations. Jobs remaining: 1 workOrder-asset PATCH + 5 testResult-attachment lines whose checklist paths are missing the `{testResultID}` segment (needs swagger verification).
+
 ### Implemented Resources Summary
 
 | Resource | Methods | Request Classes | DTOs |
 |----------|---------|-----------------|------|
 | Info | `get()` + 9 convenience methods | 1 | 1 |
 | Companies | `list()`, `listDetailed()`, `get()`, `getDefault()`, `findByName()` | 3 | 6 |
-| ActivitySchedules | `list()`, `get()`, `create()`, `update()`, `delete()` | 5 | 2 |
-| Jobs | `list()`, `listDetailed()`, `get()`, `create()`, `update()`, `delete()` + nested resources | 126 | 47+ |
-| Customers | `list()`, `listDetailed()`, `listCompanies()`, `listCompaniesDetailed()`, `getCompany()`, `createCompany()`, `updateCompany()`, `deleteCompany()` | 42 | 30+ |
+| ActivitySchedules | `list()`, `get()`, `create()`, `update()`, `delete()` | 6 | 2 |
+| Jobs | `list()`, `listDetailed()`, `get()`, `create()`, `update()`, `delete()` + nested resources | 130 | 47+ |
+| Customers | `list()`, `listDetailed()`, `listCompanies()`, `listCompaniesDetailed()`, `getCompany()`, `createCompany()`, `updateCompany()`, `deleteCompany()` | 59 | 30+ |
 | ↳ Individuals | `list()`, `listDetailed()`, `get()`, `create()`, `update()`, `delete()` | (included above) | |
 | ↳ Contacts | `list()`, `listDetailed()`, `get()`, `create()`, `update()`, `delete()` + customFields | (included above) | |
 | ↳ Contracts | `list()`, `listDetailed()`, `get()`, `create()`, `update()`, `delete()` + inflation, laborRates, serviceLevels, customFields | (included above) | |
-| Quotes | `list()`, `get()`, `create()`, `update()`, `delete()` | 5 | 5 |
-| Invoices | `list()`, `get()`, `create()`, `update()`, `delete()` | 5 | 5 |
-| Schedules | `list()`, `get()` | 2 | 4 |
-| Employees | `list()`, `get()`, `create()`, `update()`, `delete()` + nested resources | 29 | 8 |
-| Contractors | `list()`, `listDetailed()`, `get()`, `create()`, `update()`, `delete()` + nested resources | 29 | 13 |
+| Quotes | `list()`, `listDetailed()`, `get()`, `create()`, `update()`, `delete()`, `convert()` + nested resources (sections, costCenters, attachments, customFields, lock, notes, tasks, timelines) | 80 | 5+ |
+| Invoices | `list()`, `listDetailed()`, `get()`, `create()`, `update()`, `delete()` + creditNotes, customFields, notes | 26 | 5+ |
+| Schedules | `list()`, `get()` | 3 | 4 |
+| Employees | `list()`, `get()`, `create()`, `update()`, `delete()` + nested resources | 30 | 8 |
+| Contractors | `list()`, `listDetailed()`, `get()`, `create()`, `update()`, `delete()` + nested resources | 30 | 13 |
 | CurrentUser | `get()` | 1 | 1 |
 | Reports | `jobCostToCompleteFinancial()`, `jobCostToCompleteOperations()` | 2 | 2 |
 | JobCostCenters | `list()` | 1 | 2 |
 | JobWorkOrders | `list()`, `listDetailed()` | 2 | 5 |
 | Notes | `customers()`, `customersDetailed()`, `jobs()`, `jobsDetailed()` | 4 | 7 |
-| Setup | Webhooks, TaxCodes, PaymentMethods, PaymentTerms, CustomerGroups, Zones, AccountingCategories, BusinessGroups, ChartOfAccounts, CostCenters, CustomFields (19 types), AssetTypes (deep nesting), Labor (5 resources), Materials (5 resources), Activities, ArchiveReasons, AssetServiceLevels, Commissions, Currencies, CustomerProfiles, Defaults, ResponseTimes, SecurityGroups, StatusCodes, Tags, TaskCategories, Teams | 186 | 75+ |
+| Setup | Webhooks, TaxCodes, PaymentMethods, PaymentTerms, CustomerGroups, Zones, AccountingCategories, BusinessGroups, ChartOfAccounts, CostCenters, CustomFields (19 types), AssetTypes (deep nesting), Labor (5 resources), Materials (5 resources), Activities, ArchiveReasons, AssetServiceLevels, Commissions, Currencies, CustomerProfiles, Defaults, ResponseTimes, SecurityGroups, StatusCodes, Tags, TaskCategories, Teams | 354 | 75+ |
 | Sites | `list()`, `listDetailed()`, `get()`, `create()`, `update()`, `delete()`, `bulkCreate()`, `bulkUpdate()`, `bulkDelete()` + contacts, customFields scopes | 15 | 9 |
 | Tasks | `list()`, `listDetailed()` | 2 | 7 |
 | CustomerAssets | `list()`, `listDetailed()` | 2 | 5 |
