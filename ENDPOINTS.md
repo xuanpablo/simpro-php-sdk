@@ -1,6 +1,6 @@
 # Simpro API Endpoints Implementation Tracker
 
-> **Last Updated:** 2026-03-05 | **Progress:** 433/1366 endpoints (31.7%)
+> **Last Updated:** 2026-08-05 | **Progress:** 686/1366 endpoints (50.2%)
 
 This file serves as the single source of truth for SDK development progress, architecture decisions, and documentation requirements.
 
@@ -23,23 +23,23 @@ This file serves as the single source of truth for SDK development progress, arc
 
 | Category | Implemented | Remaining | Total |
 |----------|-------------|-----------|-------|
-| Companies | 7 | ~195 | ~202 |
-| Jobs | 121 | ~0 | ~121 |
-| Customers | 41 | ~9 | ~50 |
-| Quotes | 5 | ~35 | ~40 |
-| Invoices | 5 | ~20 | ~25 |
+| Companies | 2 | ~200 | ~202 |
+| Jobs | 118 | ~3 | ~121 |
+| Customers | 54 | ~19 | ~73 |
+| Quotes | 75 | ~37 | ~112 |
+| Invoices | 25 | ~0 | ~25 |
 | Schedules | 2 | ~28 | ~30 |
 | Employees | 29 | ~0 | ~29 |
 | Contractors | 29 | ~11 | ~40 |
 | CurrentUser | 1 | 0 | 1 |
 | Info | 1 | 0 | 1 |
 | Reports | 2 | 0 | 2 |
-| Setup | 186 | ~0 | ~186 |
+| Setup | 301 | ~15 | ~316 |
 | JobCostCenters | 1 | 0 | 1 |
 | JobWorkOrders | 1 | 1 | 2 |
 | Notes | 2 | 0 | 2 |
-| **Other** | 0 | ~647 | ~647 |
-| **Total** | **431** | **935** | **1366** |
+| **Other** | 43 | ~604 | ~647 |
+| **Total** | **686** | **680** | **1366** |
 
 ### Implemented Resources Summary
 
@@ -64,6 +64,10 @@ This file serves as the single source of truth for SDK development progress, arc
 | JobWorkOrders | `list()`, `listDetailed()` | 2 | 5 |
 | Notes | `customers()`, `customersDetailed()`, `jobs()`, `jobsDetailed()` | 4 | 7 |
 | Setup | Webhooks, TaxCodes, PaymentMethods, PaymentTerms, CustomerGroups, Zones, AccountingCategories, BusinessGroups, ChartOfAccounts, CostCenters, CustomFields (19 types), AssetTypes (deep nesting), Labor (5 resources), Materials (5 resources), Activities, ArchiveReasons, AssetServiceLevels, Commissions, Currencies, CustomerProfiles, Defaults, ResponseTimes, SecurityGroups, StatusCodes, Tags, TaskCategories, Teams | 186 | 75+ |
+| Sites | `list()`, `listDetailed()`, `get()`, `create()`, `update()`, `delete()`, `bulkCreate()`, `bulkUpdate()`, `bulkDelete()` + contacts, customFields scopes | 15 | 9 |
+| Tasks | `list()`, `listDetailed()` | 2 | 7 |
+| CustomerAssets | `list()`, `listDetailed()` | 2 | 5 |
+| Bulk operations | `bulkCreate()`, `bulkUpdate()`, `bulkDelete()` via generic requests reused across resources | 3 | 2 |
 
 ---
 
@@ -352,14 +356,14 @@ This section outlines the phased approach for implementing the remaining endpoin
 #### Phase 4: Customers (~50 endpoints)
 - [x] Customer companies (List, Get, Create, Update, Delete)
 - [x] General customers list
-- [ ] Customer individuals
-- [ ] Customer contacts
-- [ ] Customer contracts (inflation, laborRates, serviceLevels)
+- [x] Customer individuals
+- [x] Customer contacts
+- [x] Customer contracts (inflation, laborRates, serviceLevels)
 
 #### Phase 5: Quotes (~40 endpoints)
 - [x] Quote CRUD (List, Get, Create, Update, Delete)
-- [ ] Quote sections
-- [ ] Quote costCenters
+- [x] Quote sections
+- [x] Quote costCenters
 - [ ] Quote approvals
 
 #### Phase 6+: Remaining Tiers (~1100+ endpoints)
@@ -835,81 +839,81 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 ### Nested: ContractorInvoices
 
-- [ ] `GET /api/v1.0/companies/{companyID}/contractorInvoices/`
+- [x] `GET /api/v1.0/companies/{companyID}/contractorInvoices/`
   - **Description**: List all contractor invoices.
   - **Parameters**: `companyID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/contractorInvoices/`
+- [x] `POST /api/v1.0/companies/{companyID}/contractorInvoices/`
   - **Description**: Create a new contractor invoice.
   - **Parameters**: `companyID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}`
+- [x] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}`
   - **Description**: Retrieve details for a specific contractor invoice.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}`
   - **Description**: Update a contractor invoice.
   - **Parameters**: `companyID`, `contractorInvoiceID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}`
   - **Description**: Delete a contractor invoice.
   - **Parameters**: `companyID`, `contractorInvoiceID`
   - **Response**: No Content
 
 #### Attachments > files
 
-- [ ] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/files/`
+- [x] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/files/`
   - **Description**: List all contractor invoice attachments.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/files/`
+- [x] `POST /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/files/`
   - **Description**: Create a new contractor invoice attachment.
   - **Parameters**: `companyID`, `contractorInvoiceID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/files/{fileID}`
+- [x] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/files/{fileID}`
   - **Description**: Retrieve details for a specific contractor invoice attachment.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `fileID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/files/{fileID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/files/{fileID}`
   - **Description**: Update a contractor invoice attachment.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `fileID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/files/{fileID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/files/{fileID}`
   - **Description**: Delete a contractor invoice attachment.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `fileID`
   - **Response**: No Content
 
 #### Attachments > folders
 
-- [ ] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/folders/`
+- [x] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/folders/`
   - **Description**: List all contractor invoice attachment folders.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/folders/`
+- [x] `POST /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/folders/`
   - **Description**: Create a new contractor invoice attachment folder.
   - **Parameters**: `companyID`, `contractorInvoiceID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/folders/{folderID}`
+- [x] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/folders/{folderID}`
   - **Description**: Retrieve details for a specific contractor invoice attachment folder.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `folderID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/folders/{folderID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/folders/{folderID}`
   - **Description**: Update a contractor invoice attachment folder.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `folderID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/folders/{folderID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/attachments/folders/{folderID}`
   - **Description**: Delete a contractor invoice attachment folder.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `folderID`
   - **Response**: No Content
@@ -923,17 +927,17 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### CustomFields
 
-- [ ] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/customFields/`
+- [x] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/customFields/`
   - **Description**: List all contractor invoice custom fields.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/customFields/{customFieldID}`
+- [x] `GET /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/customFields/{customFieldID}`
   - **Description**: Retrieve details for a specific contractor invoice custom field.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `customFieldID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/customFields/{customFieldID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/contractorInvoices/{contractorInvoiceID}/customFields/{customFieldID}`
   - **Description**: Update a contractor invoice custom field.
   - **Parameters**: `companyID`, `contractorInvoiceID`, `customFieldID`
   - **Response**: No Content
@@ -947,12 +951,12 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 ### Nested: ContractorJobs
 
-- [ ] `GET /api/v1.0/companies/{companyID}/contractorJobs/`
+- [x] `GET /api/v1.0/companies/{companyID}/contractorJobs/`
   - **Description**: List all contractor jobs.
   - **Parameters**: `companyID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/contractorJobs/{contractorJobID}`
+- [x] `GET /api/v1.0/companies/{companyID}/contractorJobs/{contractorJobID}`
   - **Description**: Retrieve details for a specific contractor job.
   - **Parameters**: `companyID`, `contractorJobID`, `columns`?
   - **Response**: object
@@ -1555,17 +1559,17 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### CustomFields
 
-- [ ] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/customFields/`
+- [x] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/customFields/`
   - **Description**: List all customer custom fields.
   - **Parameters**: `companyID`, `customerID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/customFields/{customFieldID}`
+- [x] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/customFields/{customFieldID}`
   - **Description**: Retrieve details for a specific customer custom field.
   - **Parameters**: `companyID`, `customerID`, `customFieldID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/customers/{customerID}/customFields/{customFieldID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/customers/{customerID}/customFields/{customFieldID}`
   - **Description**: Update a customer custom field.
   - **Parameters**: `companyID`, `customerID`, `customFieldID`
   - **Response**: No Content
@@ -1599,61 +1603,61 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### LaborRates
 
-- [ ] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/laborRates/`
+- [x] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/laborRates/`
   - **Description**: List all customer labor rates.
   - **Parameters**: `companyID`, `customerID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/customers/{customerID}/laborRates/`
+- [x] `POST /api/v1.0/companies/{companyID}/customers/{customerID}/laborRates/`
   - **Description**: Create a new customer labor rate.
   - **Parameters**: `companyID`, `customerID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/laborRates/{laborRateID}`
+- [x] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/laborRates/{laborRateID}`
   - **Description**: Retrieve details for a specific customer labor rate.
   - **Parameters**: `companyID`, `customerID`, `laborRateID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/customers/{customerID}/laborRates/{laborRateID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/customers/{customerID}/laborRates/{laborRateID}`
   - **Description**: Update a customer labor rate.
   - **Parameters**: `companyID`, `customerID`, `laborRateID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/customers/{customerID}/laborRates/{laborRateID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/customers/{customerID}/laborRates/{laborRateID}`
   - **Description**: Delete a customer labor rate.
   - **Parameters**: `companyID`, `customerID`, `laborRateID`
   - **Response**: No Content
 
 #### Notes
 
-- [ ] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/notes/`
+- [x] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/notes/`
   - **Description**: List all customer notes.
   - **Parameters**: `companyID`, `customerID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/customers/{customerID}/notes/`
+- [x] `POST /api/v1.0/companies/{companyID}/customers/{customerID}/notes/`
   - **Description**: Create a new customer note.
   - **Parameters**: `companyID`, `customerID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/notes/{noteID}`
+- [x] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/notes/{noteID}`
   - **Description**: Retrieve details for a specific customer note.
   - **Parameters**: `companyID`, `customerID`, `noteID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/customers/{customerID}/notes/{noteID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/customers/{customerID}/notes/{noteID}`
   - **Description**: Update a customer note.
   - **Parameters**: `companyID`, `customerID`, `noteID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/customers/{customerID}/notes/{noteID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/customers/{customerID}/notes/{noteID}`
   - **Description**: Delete a customer note.
   - **Parameters**: `companyID`, `customerID`, `noteID`
   - **Response**: No Content
 
 #### ResponseTimes
 
-- [ ] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/responseTimes/`
+- [x] `GET /api/v1.0/companies/{companyID}/customers/{customerID}/responseTimes/`
   - **Description**: List all customer response times.
   - **Parameters**: `companyID`, `customerID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
@@ -1924,22 +1928,22 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### CreditNotes
 
-- [ ] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/`
+- [x] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/`
   - **Description**: List all invoice credit notes.
   - **Parameters**: `companyID`, `invoiceID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/`
+- [x] `POST /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/`
   - **Description**: Create a new invoice credit note.
   - **Parameters**: `companyID`, `invoiceID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}`
+- [x] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}`
   - **Description**: Retrieve details for a specific invoice credit note.
   - **Parameters**: `companyID`, `invoiceID`, `creditNoteID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}`
   - **Description**: Update a invoice credit note.
   - **Parameters**: `companyID`, `invoiceID`, `creditNoteID`
   - **Response**: No Content
@@ -1951,88 +1955,88 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### CreditNotes > customFields
 
-- [ ] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/customFields/`
+- [x] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/customFields/`
   - **Description**: List all invoice credit note custom fields.
   - **Parameters**: `companyID`, `invoiceID`, `creditNoteID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/customFields/{customFieldID}`
+- [x] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/customFields/{customFieldID}`
   - **Description**: Retrieve details for a specific invoice credit note custom field.
   - **Parameters**: `companyID`, `invoiceID`, `creditNoteID`, `customFieldID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/customFields/{customFieldID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/customFields/{customFieldID}`
   - **Description**: Update a invoice credit note custom field.
   - **Parameters**: `companyID`, `invoiceID`, `creditNoteID`, `customFieldID`
   - **Response**: No Content
 
 #### CreditNotes > notes
 
-- [ ] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/notes/`
+- [x] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/notes/`
   - **Description**: List all credit note notes.
   - **Parameters**: `companyID`, `invoiceID`, `creditNoteID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/notes/`
+- [x] `POST /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/notes/`
   - **Description**: Create a new note.
   - **Parameters**: `companyID`, `invoiceID`, `creditNoteID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/notes/{noteID}`
+- [x] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/notes/{noteID}`
   - **Description**: Retrieve details for a specific note.
   - **Parameters**: `companyID`, `invoiceID`, `creditNoteID`, `noteID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/notes/{noteID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/notes/{noteID}`
   - **Description**: Update a note.
   - **Parameters**: `companyID`, `invoiceID`, `creditNoteID`, `noteID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/notes/{noteID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/invoices/{invoiceID}/creditNotes/{creditNoteID}/notes/{noteID}`
   - **Description**: Delete a note.
   - **Parameters**: `companyID`, `invoiceID`, `creditNoteID`, `noteID`
   - **Response**: No Content
 
 #### CustomFields
 
-- [ ] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/customFields/`
+- [x] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/customFields/`
   - **Description**: List all invoice custom fields.
   - **Parameters**: `companyID`, `invoiceID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/customFields/{customFieldID}`
+- [x] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/customFields/{customFieldID}`
   - **Description**: Retrieve details for a specific invoice custom field.
   - **Parameters**: `companyID`, `invoiceID`, `customFieldID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/invoices/{invoiceID}/customFields/{customFieldID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/invoices/{invoiceID}/customFields/{customFieldID}`
   - **Description**: Update a invoice custom field.
   - **Parameters**: `companyID`, `invoiceID`, `customFieldID`
   - **Response**: No Content
 
 #### Notes
 
-- [ ] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/notes/`
+- [x] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/notes/`
   - **Description**: List all invoice notes.
   - **Parameters**: `companyID`, `invoiceID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/invoices/{invoiceID}/notes/`
+- [x] `POST /api/v1.0/companies/{companyID}/invoices/{invoiceID}/notes/`
   - **Description**: Create a new invoice note.
   - **Parameters**: `companyID`, `invoiceID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/notes/{noteID}`
+- [x] `GET /api/v1.0/companies/{companyID}/invoices/{invoiceID}/notes/{noteID}`
   - **Description**: Retrieve details for a specific invoice note.
   - **Parameters**: `companyID`, `invoiceID`, `noteID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/invoices/{invoiceID}/notes/{noteID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/invoices/{invoiceID}/notes/{noteID}`
   - **Description**: Update a invoice note.
   - **Parameters**: `companyID`, `invoiceID`, `noteID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/invoices/{invoiceID}/notes/{noteID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/invoices/{invoiceID}/notes/{noteID}`
   - **Description**: Delete a invoice note.
   - **Parameters**: `companyID`, `invoiceID`, `noteID`
   - **Response**: No Content
@@ -2112,71 +2116,71 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Attachments > files
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/files/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/files/`
   - **Description**: List all job attachments.
   - **Parameters**: `companyID`, `jobID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/files/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/files/`
   - **Description**: Create a new job attachment.
   - **Parameters**: `companyID`, `jobID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/files/{fileID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/files/{fileID}`
   - **Description**: Retrieve details for a specific job attachment.
   - **Parameters**: `companyID`, `jobID`, `fileID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/files/{fileID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/files/{fileID}`
   - **Description**: Update a job attachment.
   - **Parameters**: `companyID`, `jobID`, `fileID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/files/{fileID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/files/{fileID}`
   - **Description**: Delete a job attachment.
   - **Parameters**: `companyID`, `jobID`, `fileID`
   - **Response**: No Content
 
 #### Attachments > folders
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/folders/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/folders/`
   - **Description**: List all job attachment folders.
   - **Parameters**: `companyID`, `jobID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/folders/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/folders/`
   - **Description**: Create a new job attachment folder.
   - **Parameters**: `companyID`, `jobID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/folders/{folderID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/folders/{folderID}`
   - **Description**: Retrieve details for a specific job attachment folder.
   - **Parameters**: `companyID`, `jobID`, `folderID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/folders/{folderID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/folders/{folderID}`
   - **Description**: Update a job attachment folder.
   - **Parameters**: `companyID`, `jobID`, `folderID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/folders/{folderID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/attachments/folders/{folderID}`
   - **Description**: Delete a job attachment folder.
   - **Parameters**: `companyID`, `jobID`, `folderID`
   - **Response**: No Content
 
 #### CustomFields
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/customFields/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/customFields/`
   - **Description**: List all job custom fields.
   - **Parameters**: `companyID`, `jobID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/customFields/{customFieldID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/customFields/{customFieldID}`
   - **Description**: Retrieve details for a specific job custom field.
   - **Parameters**: `companyID`, `jobID`, `customFieldID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/customFields/{customFieldID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/customFields/{customFieldID}`
   - **Description**: Update a job custom field.
   - **Parameters**: `companyID`, `jobID`, `customFieldID`
   - **Response**: No Content
@@ -2227,478 +2231,478 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Lock
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/lock/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/lock/`
   - **Description**: Create a new job lock.
   - **Parameters**: `companyID`, `jobID`
   - **Response**: Unknown
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/lock/`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/lock/`
   - **Description**: Delete a job lock.
   - **Response**: No Content
 
 #### Notes
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/notes/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/notes/`
   - **Description**: List all job notes.
   - **Parameters**: `companyID`, `jobID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/notes/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/notes/`
   - **Description**: Create a new job note.
   - **Parameters**: `companyID`, `jobID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/notes/{noteID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/notes/{noteID}`
   - **Description**: Retrieve details for a specific job note.
   - **Parameters**: `companyID`, `jobID`, `noteID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/notes/{noteID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/notes/{noteID}`
   - **Description**: Update a job note.
   - **Parameters**: `companyID`, `jobID`, `noteID`
   - **Response**: No Content
 
 #### Sections
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/`
   - **Description**: List all job sections.
   - **Parameters**: `companyID`, `jobID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/`
   - **Description**: Create a new job section.
   - **Parameters**: `companyID`, `jobID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}`
   - **Description**: Retrieve details for a specific job section.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}`
   - **Description**: Update a job section.
   - **Parameters**: `companyID`, `jobID`, `sectionID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}`
   - **Description**: Delete a job section.
   - **Parameters**: `companyID`, `jobID`, `sectionID`
   - **Response**: No Content
 
 #### Sections > costCenters
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/`
   - **Description**: List all job cost centers.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/`
   - **Description**: Create a new job cost center.
   - **Parameters**: `companyID`, `jobID`, `sectionID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}`
   - **Description**: Retrieve details for a specific job cost center.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}`
   - **Description**: Update a job cost center.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}`
   - **Description**: Delete a job cost center.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: No Content
 
 #### Sections > costCenters > assets
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/assets/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/assets/`
   - **Description**: List all job cost center assets.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/assets/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/assets/`
   - **Description**: Create a new job cost center asset.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/assets/`
+- [x] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/assets/`
   - **Description**: Replace job cost center assets.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/assets/{assetID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/assets/{assetID}`
   - **Description**: Retrieve details for a specific job cost center asset.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `assetID`, `columns`?
   - **Response**: object
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/assets/{assetID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/assets/{assetID}`
   - **Description**: Delete a job cost center asset.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `assetID`
   - **Response**: No Content
 
 #### Sections > costCenters > catalogs
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/`
   - **Description**: List all job cost center catalog items.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/`
   - **Description**: Create a new job cost center catalog item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/`
+- [x] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/`
   - **Description**: Replace job cost center catalog items.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
   - **Description**: Retrieve details for a specific job cost center catalog item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `catalogID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
   - **Description**: Update a job cost center catalog item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `catalogID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
   - **Description**: Delete a job cost center catalog item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `catalogID`
   - **Response**: No Content
 
 #### Sections > costCenters > contractorJobs
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/`
   - **Description**: List all job contractor jobs.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/`
   - **Description**: Create a new job contractor job.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
   - **Description**: Retrieve details for a specific job contractor job.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
   - **Description**: Update a job contractor job.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
   - **Description**: Delete a job contractor job.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`
   - **Response**: No Content
 
 #### Sections > costCenters > contractorJobs > attachments > files
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/files/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/files/`
   - **Description**: List all contractor job attachments.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/files/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/files/`
   - **Description**: Create a new contractor job attachment.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/files/{fileID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/files/{fileID}`
   - **Description**: Retrieve details for a specific contractor job attachment.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `fileID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/files/{fileID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/files/{fileID}`
   - **Description**: Update a contractor job attachment.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `fileID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/files/{fileID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/files/{fileID}`
   - **Description**: Delete a contractor job attachment.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `fileID`
   - **Response**: No Content
 
 #### Sections > costCenters > contractorJobs > attachments > folders
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/folders/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/folders/`
   - **Description**: List all contractor job attachment folders.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/folders/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/folders/`
   - **Description**: Create a new contractor job attachment folder.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/folders/{folderID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/folders/{folderID}`
   - **Description**: Retrieve details for a specific contractor job attachment folder.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `folderID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/folders/{folderID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/folders/{folderID}`
   - **Description**: Update a contractor job attachment folder.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `folderID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/folders/{folderID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/attachments/folders/{folderID}`
   - **Description**: Delete a contractor job attachment folder.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `folderID`
   - **Response**: No Content
 
 #### Sections > costCenters > contractorJobs > customFields
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/customFields/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/customFields/`
   - **Description**: List all job contractor job custom fields.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/customFields/{customFieldID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/customFields/{customFieldID}`
   - **Description**: Retrieve details for a specific job contractor job custom field.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `customFieldID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/customFields/{customFieldID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}/customFields/{customFieldID}`
   - **Description**: Update a job contractor job custom field.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `contractorJobID`, `customFieldID`
   - **Response**: No Content
 
 #### Sections > costCenters > labor
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/`
   - **Description**: List all job cost center labor items.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/`
   - **Description**: Create a new job cost center labor item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/`
+- [x] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/`
   - **Description**: Replace job cost center labor items.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
   - **Description**: Retrieve details for a specific job cost center labor item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `laborID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
   - **Description**: Update a job cost center labor item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `laborID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
   - **Description**: Delete a job cost center labor item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `laborID`
   - **Response**: No Content
 
 #### Sections > costCenters > lock
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/lock/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/lock/`
   - **Description**: Create a new job cost center lock.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Unknown
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/lock/`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/lock/`
   - **Description**: Delete a job cost center lock.
   - **Response**: No Content
 
 #### Sections > costCenters > oneOffs
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/`
   - **Description**: List all job cost center one-off items.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/`
   - **Description**: Create a new job cost center one-off item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/`
+- [x] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/`
   - **Description**: Replace job cost center one-off items.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
   - **Description**: Retrieve details for a specific job cost center one-off item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `oneOffID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
   - **Description**: Update a job cost center one-off item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `oneOffID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
   - **Description**: Delete a job cost center one-off item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `oneOffID`
   - **Response**: No Content
 
 #### Sections > costCenters > prebuilds
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/`
   - **Description**: List all job cost center prebuild items.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/`
   - **Description**: Create a new job cost center prebuild item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/`
+- [x] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/`
   - **Description**: Replace job cost center prebuild items.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/{prebuildID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/{prebuildID}`
   - **Description**: Retrieve details for a specific job cost center prebuild item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `prebuildID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/{prebuildID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/{prebuildID}`
   - **Description**: Update a job cost center prebuild item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `prebuildID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/{prebuildID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/{prebuildID}`
   - **Description**: Delete a job cost center prebuild item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `prebuildID`
   - **Response**: No Content
 
 #### Sections > costCenters > schedules
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/`
   - **Description**: List all job cost center schedules.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/`
   - **Description**: Create a new job cost center schedule.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
   - **Description**: Retrieve details for a specific job cost center schedule.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `scheduleID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
   - **Description**: Update a job cost center schedule.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `scheduleID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
   - **Description**: Delete a job cost center schedule.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `scheduleID`
   - **Response**: No Content
 
 #### Sections > costCenters > serviceFees
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/`
   - **Description**: List all job cost center service fees.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/`
   - **Description**: Create a new job cost center service fee.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/`
+- [x] `PUT /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/`
   - **Description**: Replace job cost center service fees.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
   - **Description**: Retrieve details for a specific job cost center service fee.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `serviceFeeID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
   - **Description**: Update a job cost center service fee.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `serviceFeeID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
   - **Description**: Delete a job cost center service fee.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `serviceFeeID`
   - **Response**: No Content
 
 #### Sections > costCenters > stock
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/stock/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/stock/`
   - **Description**: List all job cost center stock items.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/stock/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/stock/`
   - **Description**: Create a new job cost center stock item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/stock/{stockID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/stock/{stockID}`
   - **Description**: Retrieve details for a specific job cost center stock item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `stockID`
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/stock/{stockID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/stock/{stockID}`
   - **Description**: Update a job cost center stock item.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `stockID`
   - **Response**: No Content
 
 #### Sections > costCenters > tasks
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/tasks/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/tasks/`
   - **Description**: List all job cost center tasks.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/tasks/{taskID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/tasks/{taskID}`
   - **Description**: Retrieve details for a specific job cost center task.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `taskID`, `columns`?
   - **Response**: object
 
 #### Sections > costCenters > workOrders
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/`
   - **Description**: List all job cost center work orders.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/`
   - **Description**: Create a new job cost center work order.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}`
   - **Description**: Retrieve details for a specific job cost center work order.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}`
   - **Description**: Update a job cost center work order.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`
   - **Response**: No Content
 
 #### Sections > costCenters > workOrders > assets
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/assets/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/assets/`
   - **Description**: List all job cost center work order assets.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/assets/{assetID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/assets/{assetID}`
   - **Description**: Retrieve details for a specific job cost center work order asset.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`, `assetID`, `columns`?
   - **Response**: object
@@ -2737,70 +2741,70 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Sections > costCenters > workOrders > attachments > files
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/attachments/files/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/attachments/files/`
   - **Description**: List all work order attachments.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/attachments/files/`
+- [x] `POST /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/attachments/files/`
   - **Description**: Create a new work order attachment.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/attachments/files/{fileID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/attachments/files/{fileID}`
   - **Description**: Retrieve details for a specific work order attachment.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`, `fileID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/attachments/files/{fileID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/attachments/files/{fileID}`
   - **Description**: Update a work order attachment.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`, `fileID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/attachments/files/{fileID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/attachments/files/{fileID}`
   - **Description**: Delete a work order attachment.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`, `fileID`
   - **Response**: No Content
 
 #### Sections > costCenters > workOrders > customFields
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/customFields/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/customFields/`
   - **Description**: List all job cost center work order custom fields.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/customFields/{customFieldID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/customFields/{customFieldID}`
   - **Description**: Retrieve details for a specific job cost center work order custom field.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`, `customFieldID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/customFields/{customFieldID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/customFields/{customFieldID}`
   - **Description**: Update a job cost center work order custom field.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`, `customFieldID`
   - **Response**: No Content
 
 #### Sections > costCenters > workOrders > mobileSignatures
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/mobileSignatures/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}/mobileSignatures/`
   - **Description**: List all job cost center work order mobile signatures.
   - **Parameters**: `companyID`, `jobID`, `sectionID`, `costCenterID`, `workOrderID`
   - **Response**: Array of object
 
 #### Tasks
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/tasks/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/tasks/`
   - **Description**: List all job tasks.
   - **Parameters**: `companyID`, `jobID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/tasks/{taskID}`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/tasks/{taskID}`
   - **Description**: Retrieve details for a specific job task.
   - **Parameters**: `companyID`, `jobID`, `taskID`, `columns`?
   - **Response**: object
 
 #### Timelines
 
-- [ ] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/timelines/`
+- [x] `GET /api/v1.0/companies/{companyID}/jobs/{jobID}/timelines/`
   - **Description**: List all job timelines.
   - **Parameters**: `companyID`, `jobID`, `search`?, `columns`?
   - **Response**: Array of object
@@ -2982,7 +2986,7 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Jobs
 
-- [ ] `GET /api/v1.0/companies/{companyID}/logs/jobs/`
+- [x] `GET /api/v1.0/companies/{companyID}/logs/jobs/`
   - **Description**: List all job logs.
   - **Parameters**: `companyID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
@@ -3278,7 +3282,7 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 ### Nested: Prebuilds
 
-- [ ] `GET /api/v1.0/companies/{companyID}/prebuilds/`
+- [x] `GET /api/v1.0/companies/{companyID}/prebuilds/`
   - **Description**: List all prebuilds.
   - **Parameters**: `companyID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
@@ -3437,7 +3441,7 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 ### Nested: QuoteCostCenters
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quoteCostCenters/`
+- [x] `GET /api/v1.0/companies/{companyID}/quoteCostCenters/`
   - **Description**: List all cost centers.
   - **Parameters**: `companyID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
@@ -3483,17 +3487,17 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Attachments > files
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/files/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/files/`
   - **Description**: List all quote attachments.
   - **Parameters**: `companyID`, `quoteID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/files/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/files/`
   - **Description**: Create a new quote attachment.
   - **Parameters**: `companyID`, `quoteID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/files/{fileID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/files/{fileID}`
   - **Description**: Retrieve details for a specific quote attachment.
   - **Parameters**: `companyID`, `quoteID`, `fileID`, `columns`?
   - **Response**: object
@@ -3510,17 +3514,17 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Attachments > folders
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/folders/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/folders/`
   - **Description**: List all quote attachment folders.
   - **Parameters**: `companyID`, `quoteID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/folders/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/folders/`
   - **Description**: Create a new quote attachment folder.
   - **Parameters**: `companyID`, `quoteID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/folders/{folderID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/attachments/folders/{folderID}`
   - **Description**: Retrieve details for a specific quote attachment folder.
   - **Parameters**: `companyID`, `quoteID`, `folderID`, `columns`?
   - **Response**: object
@@ -3537,12 +3541,12 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### CustomFields
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/customFields/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/customFields/`
   - **Description**: List all quote custom fields.
   - **Parameters**: `companyID`, `quoteID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/customFields/{customFieldID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/customFields/{customFieldID}`
   - **Description**: Retrieve details for a specific quote custom field.
   - **Parameters**: `companyID`, `quoteID`, `customFieldID`, `columns`?
   - **Response**: object
@@ -3554,99 +3558,99 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Lock
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/lock/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/lock/`
   - **Description**: Create a new quote lock.
   - **Parameters**: `companyID`, `quoteID`
   - **Response**: Unknown
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/lock/`
+- [x] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/lock/`
   - **Description**: Delete a quote lock.
   - **Response**: No Content
 
 #### Notes
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/notes/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/notes/`
   - **Description**: List all quote notes.
   - **Parameters**: `companyID`, `quoteID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/notes/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/notes/`
   - **Description**: Create a new quote note.
   - **Parameters**: `companyID`, `quoteID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/notes/{noteID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/notes/{noteID}`
   - **Description**: Retrieve details for a specific quote note.
   - **Parameters**: `companyID`, `quoteID`, `noteID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/notes/{noteID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/notes/{noteID}`
   - **Description**: Update a quote note.
   - **Parameters**: `companyID`, `quoteID`, `noteID`
   - **Response**: No Content
 
 #### Sections
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/`
   - **Description**: List all quote sections.
   - **Parameters**: `companyID`, `quoteID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/`
   - **Description**: Create a new quote section.
   - **Parameters**: `companyID`, `quoteID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}`
   - **Description**: Retrieve details for a specific quote section.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}`
   - **Description**: Update a quote section.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}`
   - **Description**: Delete a quote section.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`
   - **Response**: No Content
 
 #### Sections > costCenters
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/`
   - **Description**: List all quote cost centers.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/`
   - **Description**: Create a new quote cost center.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}`
   - **Description**: Retrieve details for a specific quote cost center.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}`
   - **Description**: Update a quote cost center.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}`
   - **Description**: Delete a quote cost center.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: No Content
 
 #### Sections > costCenters > assets
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/assets/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/assets/`
   - **Description**: List all quote cost center assets.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/assets/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/assets/`
   - **Description**: Create a new quote cost center asset.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
@@ -3656,7 +3660,7 @@ This section contains the detailed checklist of all Simpro API endpoints and the
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/assets/{assetID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/assets/{assetID}`
   - **Description**: Retrieve details for a specific quote cost center asset.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `assetID`, `columns`?
   - **Response**: object
@@ -3668,12 +3672,12 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Sections > costCenters > catalogs
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/`
   - **Description**: List all quote cost center catalog items.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/`
   - **Description**: Create a new quote cost center catalog item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
@@ -3683,44 +3687,44 @@ This section contains the detailed checklist of all Simpro API endpoints and the
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
   - **Description**: Retrieve details for a specific quote cost center catalog item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `catalogID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
   - **Description**: Update a quote cost center catalog item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `catalogID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/catalogs/{catalogID}`
   - **Description**: Delete a quote cost center catalog item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `catalogID`
   - **Response**: No Content
 
 #### Sections > costCenters > contractorJobs
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/`
   - **Description**: List all quote contractor jobs.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/`
   - **Description**: Create a new quote contractor job.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
   - **Description**: Retrieve details for a specific quote contractor job.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `contractorJobID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
   - **Description**: Update a quote contractor job.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `contractorJobID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/contractorJobs/{contractorJobID}`
   - **Description**: Delete a quote contractor job.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `contractorJobID`
   - **Response**: No Content
@@ -3798,12 +3802,12 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Sections > costCenters > labor
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/labor/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/labor/`
   - **Description**: List all quote cost center labor items.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/labor/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/labor/`
   - **Description**: Create a new quote cost center labor item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
@@ -3813,29 +3817,29 @@ This section contains the detailed checklist of all Simpro API endpoints and the
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
   - **Description**: Retrieve details for a specific quote cost center labor item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `laborID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
   - **Description**: Update a quote cost center labor item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `laborID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/labor/{laborID}`
   - **Description**: Delete a quote cost center labor item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `laborID`
   - **Response**: No Content
 
 #### Sections > costCenters > oneOffs
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/`
   - **Description**: List all quote cost center one-off items.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/`
   - **Description**: Create a new quote cost center one-off item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
@@ -3845,29 +3849,29 @@ This section contains the detailed checklist of all Simpro API endpoints and the
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
   - **Description**: Retrieve details for a specific quote cost center one-off item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `oneOffID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
   - **Description**: Update a quote cost center one-off item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `oneOffID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/oneOffs/{oneOffID}`
   - **Description**: Delete a quote cost center one-off item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `oneOffID`
   - **Response**: No Content
 
 #### Sections > costCenters > prebuilds
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/`
   - **Description**: List all quote cost center prebuild items.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/`
   - **Description**: Create a new quote cost center prebuild item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
@@ -3877,7 +3881,7 @@ This section contains the detailed checklist of all Simpro API endpoints and the
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/{prebuildID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/{prebuildID}`
   - **Description**: Retrieve details for a specific quote cost center prebuild item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `prebuildID`, `columns`?
   - **Response**: object
@@ -3887,46 +3891,46 @@ This section contains the detailed checklist of all Simpro API endpoints and the
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `prebuildID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/{prebuildID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/prebuilds/{prebuildID}`
   - **Description**: Delete a quote cost center prebuild item.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `prebuildID`
   - **Response**: No Content
 
 #### Sections > costCenters > schedules
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/`
   - **Description**: List all quote cost center schedules.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/`
   - **Description**: Create a new quote cost center schedule.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
   - **Description**: Retrieve details for a specific quote cost center schedule.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `scheduleID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
   - **Description**: Update a quote cost center schedule.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `scheduleID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/schedules/{scheduleID}`
   - **Description**: Delete a quote cost center schedule.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `scheduleID`
   - **Response**: No Content
 
 #### Sections > costCenters > serviceFees
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/`
   - **Description**: List all quote cost center service fees.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/`
   - **Description**: Create a new quote cost center service fee.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
@@ -3936,51 +3940,51 @@ This section contains the detailed checklist of all Simpro API endpoints and the
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
   - **Description**: Retrieve details for a specific quote cost center service fee.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `serviceFeeID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
   - **Description**: Update a quote cost center service fee.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `serviceFeeID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/serviceFees/{serviceFeeID}`
   - **Description**: Delete a quote cost center service fee.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `serviceFeeID`
   - **Response**: No Content
 
 #### Sections > costCenters > tasks
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/tasks/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/tasks/`
   - **Description**: List all quote cost center tasks.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/tasks/{taskID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/tasks/{taskID}`
   - **Description**: Retrieve details for a specific quote cost center task.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `taskID`, `columns`?
   - **Response**: object
 
 #### Sections > costCenters > workOrders
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/`
   - **Description**: List all quote cost center work orders.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/`
+- [x] `POST /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/`
   - **Description**: Create a new quote cost center work order.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}`
   - **Description**: Retrieve details for a specific quote cost center work order.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `workOrderID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/quotes/{quoteID}/sections/{sectionID}/costCenters/{costCenterID}/workOrders/{workOrderID}`
   - **Description**: Update a quote cost center work order.
   - **Parameters**: `companyID`, `quoteID`, `sectionID`, `costCenterID`, `workOrderID`
   - **Response**: No Content
@@ -4048,19 +4052,19 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Tasks
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/tasks/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/tasks/`
   - **Description**: List all quote tasks.
   - **Parameters**: `companyID`, `quoteID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/tasks/{taskID}`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/tasks/{taskID}`
   - **Description**: Retrieve details for a specific quote task.
   - **Parameters**: `companyID`, `quoteID`, `taskID`, `columns`?
   - **Response**: object
 
 #### Timelines
 
-- [ ] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/timelines/`
+- [x] `GET /api/v1.0/companies/{companyID}/quotes/{quoteID}/timelines/`
   - **Description**: List all quote timelines.
   - **Parameters**: `companyID`, `quoteID`, `search`?, `columns`?
   - **Response**: Array of object
@@ -4720,14 +4724,14 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Jobs > costToComplete > financial
 
-- [ ] `GET /api/v1.0/companies/{companyID}/reports/jobs/costToComplete/financial/`
+- [x] `GET /api/v1.0/companies/{companyID}/reports/jobs/costToComplete/financial/`
   - **Description**: Report: cost to complete - financial view.
   - **Parameters**: `companyID`, `search`?, `date`?, `changeOrders`?, `includeCommitted`?, `includeOverheads`?, `businessGroup`?, `costCentre`?, `customerID`?, `siteID`?, `customerGroup`?, `customerProfile`?, `salesPerson`?, `projectManager`?, `projectStatus`?, `projectTags`?, `customerTags`?, `jobID`?
   - **Response**: Array of object
 
 #### Jobs > costToComplete > operations
 
-- [ ] `GET /api/v1.0/companies/{companyID}/reports/jobs/costToComplete/operations/`
+- [x] `GET /api/v1.0/companies/{companyID}/reports/jobs/costToComplete/operations/`
   - **Description**: Report: cost to complete - operations view.
   - **Parameters**: `companyID`, `search`?, `date`?, `changeOrders`?, `includeCommitted`?, `includeOverheads`?, `businessGroup`?, `costCentre`?, `customerID`?, `siteID`?, `customerGroup`?, `customerProfile`?, `salesPerson`?, `projectManager`?, `projectStatus`?, `projectTags`?, `customerTags`?, `jobID`?
   - **Response**: Array of object
@@ -4856,61 +4860,61 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Accounts > paymentMethods
 
-- [ ] `GET /api/v1.0/companies/{companyID}/setup/accounts/paymentMethods/`
+- [x] `GET /api/v1.0/companies/{companyID}/setup/accounts/paymentMethods/`
   - **Description**: List all payment methods.
   - **Parameters**: `companyID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/setup/accounts/paymentMethods/`
+- [x] `POST /api/v1.0/companies/{companyID}/setup/accounts/paymentMethods/`
   - **Description**: Create a new payment method.
   - **Parameters**: `companyID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/setup/accounts/paymentMethods/{paymentMethodID}`
+- [x] `GET /api/v1.0/companies/{companyID}/setup/accounts/paymentMethods/{paymentMethodID}`
   - **Description**: Retrieve details for a specific payment method.
   - **Parameters**: `companyID`, `paymentMethodID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/setup/accounts/paymentMethods/{paymentMethodID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/setup/accounts/paymentMethods/{paymentMethodID}`
   - **Description**: Update a payment method.
   - **Parameters**: `companyID`, `paymentMethodID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/setup/accounts/paymentMethods/{paymentMethodID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/setup/accounts/paymentMethods/{paymentMethodID}`
   - **Description**: Delete a payment method.
   - **Parameters**: `companyID`, `paymentMethodID`
   - **Response**: No Content
 
 #### Accounts > paymentTerms
 
-- [ ] `GET /api/v1.0/companies/{companyID}/setup/accounts/paymentTerms/`
+- [x] `GET /api/v1.0/companies/{companyID}/setup/accounts/paymentTerms/`
   - **Description**: List all payment terms.
   - **Parameters**: `companyID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/setup/accounts/paymentTerms/`
+- [x] `POST /api/v1.0/companies/{companyID}/setup/accounts/paymentTerms/`
   - **Description**: Create a new payment term.
   - **Parameters**: `companyID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/setup/accounts/paymentTerms/{paymentTermID}`
+- [x] `GET /api/v1.0/companies/{companyID}/setup/accounts/paymentTerms/{paymentTermID}`
   - **Description**: Retrieve details for a specific payment term.
   - **Parameters**: `companyID`, `paymentTermID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/setup/accounts/paymentTerms/{paymentTermID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/setup/accounts/paymentTerms/{paymentTermID}`
   - **Description**: Update a payment term.
   - **Parameters**: `companyID`, `paymentTermID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/setup/accounts/paymentTerms/{paymentTermID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/setup/accounts/paymentTerms/{paymentTermID}`
   - **Description**: Delete a payment term.
   - **Parameters**: `companyID`, `paymentTermID`
   - **Response**: No Content
 
 #### Accounts > taxCodes
 
-- [ ] `GET /api/v1.0/companies/{companyID}/setup/accounts/taxCodes/`
+- [x] `GET /api/v1.0/companies/{companyID}/setup/accounts/taxCodes/`
   - **Description**: List all tax codes.
   - **Parameters**: `companyID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
@@ -5886,27 +5890,27 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### CustomerGroups
 
-- [ ] `GET /api/v1.0/companies/{companyID}/setup/customerGroups/`
+- [x] `GET /api/v1.0/companies/{companyID}/setup/customerGroups/`
   - **Description**: List all customer groups.
   - **Parameters**: `companyID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/setup/customerGroups/`
+- [x] `POST /api/v1.0/companies/{companyID}/setup/customerGroups/`
   - **Description**: Create a new customer group.
   - **Parameters**: `companyID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/setup/customerGroups/{customerGroupID}`
+- [x] `GET /api/v1.0/companies/{companyID}/setup/customerGroups/{customerGroupID}`
   - **Description**: Retrieve details for a specific customer group.
   - **Parameters**: `companyID`, `customerGroupID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/setup/customerGroups/{customerGroupID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/setup/customerGroups/{customerGroupID}`
   - **Description**: Update a customer group.
   - **Parameters**: `companyID`, `customerGroupID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/setup/customerGroups/{customerGroupID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/setup/customerGroups/{customerGroupID}`
   - **Description**: Delete a customer group.
   - **Parameters**: `companyID`, `customerGroupID`
   - **Response**: No Content
@@ -6410,54 +6414,54 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Webhooks
 
-- [ ] `GET /api/v1.0/companies/{companyID}/setup/webhooks/`
+- [x] `GET /api/v1.0/companies/{companyID}/setup/webhooks/`
   - **Description**: List all webhook subscriptions.
   - **Parameters**: `companyID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/setup/webhooks/`
+- [x] `POST /api/v1.0/companies/{companyID}/setup/webhooks/`
   - **Description**: Create a new webhook subscription.
   - **Parameters**: `companyID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/setup/webhooks/{webhookID}`
+- [x] `GET /api/v1.0/companies/{companyID}/setup/webhooks/{webhookID}`
   - **Description**: Retrieve details for a specific webhook subscription.
   - **Parameters**: `companyID`, `webhookID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/setup/webhooks/{webhookID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/setup/webhooks/{webhookID}`
   - **Description**: Update a webhook subscription.
   - **Parameters**: `companyID`, `webhookID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/setup/webhooks/{webhookID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/setup/webhooks/{webhookID}`
   - **Description**: Delete a webhook subscription.
   - **Parameters**: `companyID`, `webhookID`
   - **Response**: No Content
 
 #### Zones
 
-- [ ] `GET /api/v1.0/companies/{companyID}/setup/zones/`
+- [x] `GET /api/v1.0/companies/{companyID}/setup/zones/`
   - **Description**: List all zones.
   - **Parameters**: `companyID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/setup/zones/`
+- [x] `POST /api/v1.0/companies/{companyID}/setup/zones/`
   - **Description**: Create a new zone.
   - **Parameters**: `companyID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/setup/zones/{zoneID}`
+- [x] `GET /api/v1.0/companies/{companyID}/setup/zones/{zoneID}`
   - **Description**: Retrieve details for a specific zone.
   - **Parameters**: `companyID`, `zoneID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/setup/zones/{zoneID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/setup/zones/{zoneID}`
   - **Description**: Update a zone.
   - **Parameters**: `companyID`, `zoneID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/setup/zones/{zoneID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/setup/zones/{zoneID}`
   - **Description**: Delete a zone.
   - **Parameters**: `companyID`, `zoneID`
   - **Response**: No Content
@@ -6470,22 +6474,22 @@ This section contains the detailed checklist of all Simpro API endpoints and the
   - **Response**: Array of object
   - **Implemented**: `ListSitesRequest`, `ListSitesDetailedRequest` (with columns parameter)
 
-- [ ] `POST /api/v1.0/companies/{companyID}/sites/`
+- [x] `POST /api/v1.0/companies/{companyID}/sites/`
   - **Description**: Create a new site.
   - **Parameters**: `companyID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/sites/{siteID}`
+- [x] `GET /api/v1.0/companies/{companyID}/sites/{siteID}`
   - **Description**: Retrieve details for a specific site.
   - **Parameters**: `companyID`, `siteID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/sites/{siteID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/sites/{siteID}`
   - **Description**: Update a site.
   - **Parameters**: `companyID`, `siteID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/sites/{siteID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/sites/{siteID}`
   - **Description**: Delete a site.
   - **Parameters**: `companyID`, `siteID`
   - **Response**: No Content
@@ -6685,27 +6689,27 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### Contacts
 
-- [ ] `GET /api/v1.0/companies/{companyID}/sites/{siteID}/contacts/`
+- [x] `GET /api/v1.0/companies/{companyID}/sites/{siteID}/contacts/`
   - **Description**: List all site contacts.
   - **Parameters**: `companyID`, `siteID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `POST /api/v1.0/companies/{companyID}/sites/{siteID}/contacts/`
+- [x] `POST /api/v1.0/companies/{companyID}/sites/{siteID}/contacts/`
   - **Description**: Create a new site contact.
   - **Parameters**: `companyID`, `siteID`
   - **Response**: Created
 
-- [ ] `GET /api/v1.0/companies/{companyID}/sites/{siteID}/contacts/{contactID}`
+- [x] `GET /api/v1.0/companies/{companyID}/sites/{siteID}/contacts/{contactID}`
   - **Description**: Retrieve details for a specific site contact.
   - **Parameters**: `companyID`, `siteID`, `contactID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/sites/{siteID}/contacts/{contactID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/sites/{siteID}/contacts/{contactID}`
   - **Description**: Update a site contact.
   - **Parameters**: `companyID`, `siteID`, `contactID`
   - **Response**: No Content
 
-- [ ] `DELETE /api/v1.0/companies/{companyID}/sites/{siteID}/contacts/{contactID}`
+- [x] `DELETE /api/v1.0/companies/{companyID}/sites/{siteID}/contacts/{contactID}`
   - **Description**: Delete a site contact.
   - **Parameters**: `companyID`, `siteID`, `contactID`
   - **Response**: No Content
@@ -6729,17 +6733,17 @@ This section contains the detailed checklist of all Simpro API endpoints and the
 
 #### CustomFields
 
-- [ ] `GET /api/v1.0/companies/{companyID}/sites/{siteID}/customFields/`
+- [x] `GET /api/v1.0/companies/{companyID}/sites/{siteID}/customFields/`
   - **Description**: List all site custom fields.
   - **Parameters**: `companyID`, `siteID`, `search`?, `columns`?, `pageSize`?, `page`?, `orderby`?, `limit`?
   - **Response**: Array of object
 
-- [ ] `GET /api/v1.0/companies/{companyID}/sites/{siteID}/customFields/{customFieldID}`
+- [x] `GET /api/v1.0/companies/{companyID}/sites/{siteID}/customFields/{customFieldID}`
   - **Description**: Retrieve details for a specific site custom field.
   - **Parameters**: `companyID`, `siteID`, `customFieldID`, `columns`?
   - **Response**: object
 
-- [ ] `PATCH /api/v1.0/companies/{companyID}/sites/{siteID}/customFields/{customFieldID}`
+- [x] `PATCH /api/v1.0/companies/{companyID}/sites/{siteID}/customFields/{customFieldID}`
   - **Description**: Update a site custom field.
   - **Parameters**: `companyID`, `siteID`, `customFieldID`
   - **Response**: No Content
